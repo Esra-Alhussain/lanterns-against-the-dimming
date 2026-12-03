@@ -24,11 +24,11 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - [x] 3.5 Add calm mode and `prefers-reduced-motion` handling for the light and hand.
   - _Requirements: R3, R13, R14.3_
 
-- [ ] 4. Spellbook component, code generator and tests
-  - [ ] 4.1 Write pure generators in `src/spellbook/generate.ts` for Mission 1, Mission 4 and the ending.
-  - [ ] 4.2 Build the `Spellbook` component (book art, JetBrains Mono, purple error line with smoke wisp, amber ok line).
-  - [ ] 4.3 Add desktop side layout and phone bottom sheet.
-  - [ ] 4.4 Write `generate.test.ts`.
+- [x] 4. Spellbook component, code generator and tests
+  - [x] 4.1 Write pure generators in `src/spellbook/generate.ts` for Mission 1, Mission 4 and the ending.
+  - [x] 4.2 Build the `Spellbook` component (book art, JetBrains Mono, purple error line with smoke wisp, amber ok line).
+  - [x] 4.3 Add desktop side layout and phone bottom sheet.
+  - [x] 4.4 Write `generate.test.ts`.
   - _Requirements: R4_
 
 - [ ] 5. Mission 4 (full), the best demo moment
