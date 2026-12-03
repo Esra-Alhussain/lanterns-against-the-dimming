@@ -2,7 +2,7 @@
 
 Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every task with a clear message. Push at the end of each day.
 
-- [ ] 1. Project setup
+- [x] 1. Project setup
   - Create Vite + React + TypeScript project, folder structure, fonts (Fraunces, Nunito, JetBrains Mono), design tokens CSS, ESLint, Vitest, `vite-plugin-pwa`.
   - Set Vite `base` to `/lanterns-against-the-dimming/`.
   - Add `.github/workflows/deploy.yml` for GitHub Pages.
@@ -16,12 +16,12 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - [x] 2.4 Write reducer and storage tests (darkness 100/75/50, door 4 lock, bad data fallback).
   - _Requirements: R2_
 
-- [ ] 3. Lantern light system, hand and placeholder art loader
-  - [ ] 3.1 Build `SceneFrame` with dark overlay and pointer/touch light circle (220px desktop, 170px phone).
-  - [ ] 3.2 Add object glow on light hit and on keyboard focus.
-  - [ ] 3.3 Add the swaying `hand-lantern` in the bottom-right.
-  - [ ] 3.4 Build `artLoader` and `ArtImage` (base name, `.png` then `.jpg`, CSS placeholder fallback).
-  - [ ] 3.5 Add calm mode and `prefers-reduced-motion` handling for the light and hand.
+- [x] 3. Lantern light system, hand and placeholder art loader
+  - [x] 3.1 Build `SceneFrame` with dark overlay and pointer/touch light circle (220px desktop, 170px phone).
+  - [x] 3.2 Add object glow on light hit and on keyboard focus.
+  - [x] 3.3 Add the swaying `hand-lantern` in the bottom-right.
+  - [x] 3.4 Build `artLoader` and `ArtImage` (base name, `.png` then `.jpg`, CSS placeholder fallback).
+  - [x] 3.5 Add calm mode and `prefers-reduced-motion` handling for the light and hand.
   - _Requirements: R3, R13, R14.3_
 
 - [ ] 4. Spellbook component, code generator and tests

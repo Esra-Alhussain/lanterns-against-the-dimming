@@ -1,0 +1,154 @@
+.scene-frame {
+  --light-x: 50%;
+  --light-y: 50%;
+  --light-r: 110px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--deepest);
+  /* A finger moving the light must not scroll or zoom the page. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scene-frame__background,
+.scene-frame__content,
+.scene-frame__dark {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-frame__placeholder {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 60%, var(--panel), var(--night) 60%, var(--deepest));
+}
+
+/* Objects sit above the background and below the darkness, so only the light reveals them. */
+.scene-frame__content {
+  z-index: 1;
+}
+
+/* Dark overlay with a soft circle of light cut out of it. */
+.scene-frame__dark {
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    rgba(255, 181, 71, 0.1) 0,
+    transparent calc(var(--light-r) * 0.45),
+    rgba(5, 7, 13, 0.55) calc(var(--light-r) * 0.8),
+    rgba(5, 7, 13, 0.96) var(--light-r)
+  );
+  animation: lantern-flicker 3.2s ease-in-out infinite;
+}
+
+@keyframes lantern-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.94;
+  }
+  60% {
+    opacity: 0.98;
+  }
+}
+
+/* Calm mode and reduced motion: steady light, no flicker, no sway. */
+[data-motion='off'] .scene-frame__dark {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-frame__dark {
+    animation: none;
+  }
+}
+
+/* Lantern hand in the bottom-right corner. */
+.hand {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  width: clamp(120px, 24vw, 260px);
+  aspect-ratio: 3 / 4;
+  pointer-events: none;
+  transform-origin: 80% 100%;
+  animation: hand-sway 5s ease-in-out infinite;
+}
+
+@keyframes hand-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.5deg) translateY(-4px);
+  }
+}
+
+[data-motion='off'] .hand {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand {
+    animation: none;
+  }
+}
+
+.hand__placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: end center;
+}
+
+.hand__placeholder::before {
+  content: '';
+  width: 55%;
+  aspect-ratio: 1;
+  margin-bottom: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, var(--lantern), var(--lantern-deep) 70%);
+  box-shadow: 0 0 40px 10px rgba(255, 181, 71, 0.45);
+}
+
+/* Clickable objects. They glow when the light passes over them or when focused by keyboard. */
+.light-object {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.light-object[data-lit='true'],
+.light-object:focus-visible {
+  border-color: var(--lantern);
+  box-shadow:
+    0 0 14px 2px rgba(255, 181, 71, 0.65),
+    inset 0 0 10px rgba(255, 181, 71, 0.25);
+}
+
+.light-object:focus-visible {
+  outline: none;
+}
+
+.light-object__placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(160deg, var(--panel), var(--night));
+}

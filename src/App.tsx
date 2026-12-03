@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Ending } from './scenes/Ending';
 import { Hallway } from './scenes/Hallway';
 import { Intro } from './scenes/Intro';
@@ -7,6 +8,12 @@ import { GameProvider, useGame } from './state/GameContext';
 
 function SceneRouter() {
   const { state } = useGame();
+
+  // Calm mode turns off flicker, sway and shake everywhere through one attribute.
+  useEffect(() => {
+    document.documentElement.dataset.motion = state.calmMode ? 'off' : 'on';
+  }, [state.calmMode]);
+
   switch (state.scene) {
     case 'intro':
       return <Intro />;
