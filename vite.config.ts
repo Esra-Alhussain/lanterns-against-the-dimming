@@ -15,6 +15,20 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2,mp3,ogg}'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+        // Art is loaded by base name (no hash in the file name), so it is not precached.
+        // It is fetched network-first and cached for offline use, so updated art always shows.
+        globIgnores: ['art/**'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith(`${base}art/`),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'game-art',
+              networkTimeoutSeconds: 3,
+              expiration: { maxEntries: 80 },
+            },
+          },
+        ],
       },
       manifest: {
         name: 'Lanterns Against the Dimming',
