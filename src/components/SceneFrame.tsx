@@ -10,6 +10,8 @@ interface SceneFrameProps {
   /** Base name of the background art, for example "room-bench-dark". */
   background: string;
   children?: ReactNode;
+  /** Navigation controls drawn above the darkness, such as a CornerButton. */
+  corner?: ReactNode;
   /** Set to false for scenes that are fully lit (for example the ending). */
   dark?: boolean;
 }
@@ -18,7 +20,7 @@ interface SceneFrameProps {
  * Full-screen scene: background art, objects, a dark overlay with a soft circle of light
  * that follows the pointer or finger, and the lantern hand in the bottom-right corner.
  */
-export function SceneFrame({ background, children, dark = true }: SceneFrameProps) {
+export function SceneFrame({ background, children, corner, dark = true }: SceneFrameProps) {
   const { state } = useGame();
   const calm = state.calmMode;
 
@@ -136,6 +138,7 @@ export function SceneFrame({ background, children, dark = true }: SceneFrameProp
         </div>
         <div className="scene-frame__content">{children}</div>
         {dark && <div className="scene-frame__dark" aria-hidden="true" />}
+        {corner}
         <Hand />
       </div>
     </SceneFrameContext.Provider>

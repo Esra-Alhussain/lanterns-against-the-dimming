@@ -1,7 +1,7 @@
 .scene-frame {
   --light-x: 50%;
   --light-y: 50%;
-  --light-r: 110px;
+  --light-r: 180px;
   position: relative;
   width: 100%;
   height: 100%;
@@ -39,8 +39,8 @@
     circle at var(--light-x) var(--light-y),
     rgba(255, 181, 71, 0.1) 0,
     transparent calc(var(--light-r) * 0.45),
-    rgba(5, 7, 13, 0.55) calc(var(--light-r) * 0.8),
-    rgba(5, 7, 13, 0.96) var(--light-r)
+    rgba(5, 7, 13, 0.5) calc(var(--light-r) * 0.8),
+    rgba(5, 7, 13, 0.85) var(--light-r)
   );
   animation: lantern-flicker 3.2s ease-in-out infinite;
 }
@@ -151,4 +151,25 @@
   height: 100%;
   border-radius: 10px;
   background: linear-gradient(160deg, var(--panel), var(--night));
+}
+
+/* Navigation button in the top-left corner. It sits above the darkness, so it is always readable. */
+.corner-button {
+  position: absolute;
+  z-index: 4;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  max-width: calc(100% - 32px);
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(22, 28, 48, 0.92);
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.corner-button:hover {
+  border-color: var(--lantern);
 }

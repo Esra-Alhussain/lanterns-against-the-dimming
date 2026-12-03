@@ -1,5 +1,5 @@
-export const LIGHT_SIZE_DESKTOP = 220;
-export const LIGHT_SIZE_PHONE = 170;
+export const LIGHT_SIZE_DESKTOP = 360;
+export const LIGHT_SIZE_PHONE = 260;
 export const PHONE_MAX_WIDTH = 480;
 export const CALM_LIGHT_FACTOR = 1.5;
 /** An object glows when the light reaches this share of its radius. */
@@ -12,7 +12,7 @@ export interface Rect {
   bottom: number;
 }
 
-/** Light diameter in px: about 220 on desktop, about 170 on phone, wider in calm mode. */
+/** Light diameter in px: 360 on desktop, 260 on phone, wider in calm mode. */
 export function lightDiameter(frameWidth: number, calm: boolean): number {
   const base = frameWidth < PHONE_MAX_WIDTH ? LIGHT_SIZE_PHONE : LIGHT_SIZE_DESKTOP;
   return calm ? base * CALM_LIGHT_FACTOR : base;

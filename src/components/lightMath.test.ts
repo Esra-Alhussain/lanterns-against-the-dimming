@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { circleTouchesRect, lightDiameter } from './lightMath';
 
 describe('lightDiameter', () => {
-  it('is 220 on desktop and 170 on phone', () => {
-    expect(lightDiameter(1280, false)).toBe(220);
-    expect(lightDiameter(390, false)).toBe(170);
+  it('is 360 on desktop and 260 on phone', () => {
+    expect(lightDiameter(1280, false)).toBe(360);
+    expect(lightDiameter(390, false)).toBe(260);
   });
 
   it('is wider in calm mode', () => {
-    expect(lightDiameter(1280, true)).toBeGreaterThan(220);
-    expect(lightDiameter(390, true)).toBeGreaterThan(170);
+    expect(lightDiameter(1280, true)).toBeGreaterThan(360);
+    expect(lightDiameter(390, true)).toBeGreaterThan(260);
   });
 });
 
