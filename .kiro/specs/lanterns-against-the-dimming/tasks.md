@@ -52,10 +52,10 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - [ ] 7.4 Add `npm run validate:missions` and create the `grimoire-guard` hook in `.kiro/hooks/` (trigger: save in `src/missions/`; failure message from the plan).
   - _Requirements: R8_
 
-- [ ] 8. Hallway map and door transitions
-  - [ ] 8.1 Build the hallway with 8 named doors, door glow, and "Missions done X / 8".
-  - [ ] 8.2 Make doors 1 and 4 playable (4 unlocks after 1) and show "This door waits for more light." on the others.
-  - [ ] 8.3 Add the zoom-and-fade walk-in transition.
+- [x] 8. Hallway map and door transitions
+  - [x] 8.1 Build the hallway with 8 named doors, door glow, and "Missions done X / 8".
+  - [x] 8.2 Make doors 1 and 4 playable (4 unlocks after 1) and show "This door waits for more light." on the others.
+  - [x] 8.3 Add the zoom-and-fade walk-in transition.
   - _Requirements: R9_
 
 - [ ] 9. Storybook intro, title card and Calm mode

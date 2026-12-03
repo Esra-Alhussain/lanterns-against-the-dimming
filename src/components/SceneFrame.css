@@ -222,3 +222,24 @@
 [data-motion='off'] .scene-frame__dark[data-lit='true'] {
   transition: none;
 }
+
+/* Every scene fades in when it appears. */
+.scene-frame {
+  animation: scene-in 0.6s ease-out;
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-motion='off'] .scene-frame {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-frame {
+    animation: none;
+  }
+}
