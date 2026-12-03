@@ -1,49 +1,101 @@
+import { useEffect, useState } from 'react';
+import { Bloom } from '../components/Bloom';
+import { BrassButton } from '../components/BrassButton';
 import { CornerButton } from '../components/CornerButton';
-import { LightObject } from '../components/LightObject';
+import { DarknessMeter } from '../components/DarknessMeter';
+import { Ember } from '../components/Ember';
+import { HintRibbon } from '../components/HintRibbon';
+import { LanternProp } from '../components/LanternProp';
+import { OilJar } from '../components/OilJar';
+import { RevealCard } from '../components/RevealCard';
 import { SceneFrame } from '../components/SceneFrame';
+import { SmokePuff } from '../components/SmokePuff';
 import { SpellbookDock } from '../components/SpellbookDock';
+import {
+  MISSION1_TEXT,
+  REVEAL_DELAY_MS,
+  mission1Hint,
+  oilPhase,
+} from '../missions/mission1Logic';
 import { mission1Code } from '../spellbook/generate';
+import { OIL_MAX, OIL_MIN, OIL_TARGET, darknessOf } from '../state/gameState';
 import { useGame } from '../state/GameContext';
 
-// Temporary content until task 6: shows the lantern light, the hand, the art loader
-// and a Spellbook that follows the oil value.
+// Where things stand on the bench, as a percent of the scene.
+const JAR = { x: 22, y: 66, width: 12, height: 26 };
+const LANTERN = { x: 44, y: 62, width: 10, height: 26 };
+const LESS = { x: 11, y: 71 };
+const MORE = { x: 33, y: 71 };
+
 export function Mission1() {
   const { state, dispatch } = useGame();
-  const oil = state.m1.oil;
+  const { oil, revealed } = state.m1;
+  const phase = oilPhase(oil);
+  const [puffs, setPuffs] = useState(0);
+
+  // With exactly 3 oil the room lights up. The reveal card follows a moment later,
+  // unless the player changes the oil first.
+  useEffect(() => {
+    if (phase !== 'exact' || revealed) return;
+    const timer = window.setTimeout(() => dispatch({ type: 'revealM1' }), REVEAL_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [phase, revealed, dispatch]);
+
+  const change = (step: number) => {
+    const next = Math.min(OIL_MAX, Math.max(OIL_MIN, oil + step));
+    if (next === oil) return;
+    // A step into a wrong amount sends up a puff of smoke at the jar. The meter does not change.
+    if (next !== OIL_TARGET) setPuffs((n) => n + 1);
+    dispatch({ type: 'setOil', oil: next });
+  };
+
+  const finish = () => {
+    dispatch({ type: 'completeMission', mission: 'm1' });
+    dispatch({ type: 'goto', scene: 'hallway' });
+  };
+
+  // Ember hovers by the part of the bench that needs attention.
+  const emberAt = phase === 'high' ? { x: JAR.x, y: 40 } : { x: LANTERN.x, y: 40 };
 
   return (
     <SceneFrame
       background="room-bench-dark"
+      litBackground="room-bench-lit"
+      lit={phase === 'exact'}
       corner={
         <>
           <CornerButton onClick={() => dispatch({ type: 'goto', scene: 'hallway' })}>
             Back to the hallway
           </CornerButton>
+          <DarknessMeter percent={darknessOf(state)} />
+          <p className="scroll-note">{MISSION1_TEXT.scroll}</p>
           <SpellbookDock lines={mission1Code(state.m1)} />
+          <BrassButton
+            label="Less oil"
+            symbol="−"
+            {...LESS}
+            disabled={revealed || oil <= OIL_MIN}
+            onClick={() => change(-1)}
+          />
+          <BrassButton
+            label="More oil"
+            symbol="+"
+            {...MORE}
+            disabled={revealed || oil >= OIL_MAX}
+            onClick={() => change(1)}
+          />
+          {puffs > 0 && <SmokePuff key={puffs} x={JAR.x} y={JAR.y - 14} />}
+          {phase === 'exact' && <Bloom x={LANTERN.x} y={LANTERN.y} />}
+          <Ember x={emberAt.x} y={emberAt.y} />
+          <div className="bottom-stack">
+            <HintRibbon text={mission1Hint(oil)} />
+          </div>
+          {revealed && <RevealCard {...MISSION1_TEXT.reveal} onContinue={finish} />}
         </>
       }
     >
-      <LightObject label="Jar" art="obj-jar" x={30} y={62} width={14} height={26} />
-      <LightObject
-        label="Less oil"
-        x={16}
-        y={80}
-        width={8}
-        height={10}
-        onClick={() => dispatch({ type: 'setOil', oil: oil - 1 })}
-      >
-        <span style={{ color: 'var(--text)', fontSize: '2rem', fontWeight: 700 }}>−</span>
-      </LightObject>
-      <LightObject
-        label="More oil"
-        x={44}
-        y={80}
-        width={8}
-        height={10}
-        onClick={() => dispatch({ type: 'setOil', oil: oil + 1 })}
-      >
-        <span style={{ color: 'var(--text)', fontSize: '2rem', fontWeight: 700 }}>+</span>
-      </LightObject>
+      <OilJar oil={oil} {...JAR} />
+      <LanternProp bright={phase === 'exact'} leaking={phase === 'low'} {...LANTERN} />
     </SceneFrame>
   );
 }

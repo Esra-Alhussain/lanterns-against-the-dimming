@@ -2,9 +2,9 @@
 .spellbook-dock {
   position: absolute;
   z-index: 4;
-  right: 16px;
-  top: 12%;
-  width: min(46vw, 640px);
+  right: 1vw;
+  top: 14%;
+  width: min(54vw, 780px);
 }
 
 .spellbook-toggle {

@@ -6,6 +6,7 @@ import { GLOW_REACH, circleTouchesRect, lightDiameter } from './lightMath';
 import { SceneFrameContext, type SceneFrameApi } from './sceneFrameContext';
 import './SceneFrame.css';
 import './ui.css';
+import './gameFeel.css';
 
 interface SceneFrameProps {
   /** Base name of the background art, for example "room-bench-dark". */
@@ -47,6 +48,14 @@ export function SceneFrame({ background, litBackground, lit = false, children, c
     el.style.setProperty('--light-x', `${x}px`);
     el.style.setProperty('--light-y', `${y}px`);
     el.style.setProperty('--light-r', `${radius}px`);
+
+    // The hand drifts toward the pointer a little, and stays still in calm mode.
+    const follow = !calmRef.current;
+    const px = x / box.width - 0.5;
+    const py = y / box.height - 0.5;
+    el.style.setProperty('--hand-dx', `${follow ? px * 110 : 0}px`);
+    el.style.setProperty('--hand-dy', `${follow ? py * 70 : 0}px`);
+    el.style.setProperty('--hand-tilt', `${follow ? px * -7 : 0}deg`);
 
     for (const obj of objects.current) {
       const r = obj.getBoundingClientRect();

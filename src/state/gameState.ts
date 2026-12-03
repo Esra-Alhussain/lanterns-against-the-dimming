@@ -30,6 +30,7 @@ export type GameAction =
   | { type: 'finishIntro' }
   | { type: 'toggleCalm' }
   | { type: 'setOil'; oil: number }
+  | { type: 'revealM1' }
   | { type: 'makeOne' }
   | { type: 'setDial'; dial: number }
   | { type: 'pull' }
@@ -89,9 +90,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'setOil': {
       if (state.m1.revealed) return state;
-      const oil = clamp(action.oil, OIL_MIN, OIL_MAX);
-      return { ...state, m1: { oil, revealed: oil === OIL_TARGET } };
+      return { ...state, m1: { ...state.m1, oil: clamp(action.oil, OIL_MIN, OIL_MAX) } };
     }
+
+    // The scene sends this once the lantern has stayed at 3 oil for a moment.
+    case 'revealM1':
+      return state.m1.oil === OIL_TARGET ? { ...state, m1: { ...state.m1, revealed: true } } : state;
 
     case 'makeOne': {
       if (state.m4.revealed) return state;

@@ -39,10 +39,10 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - [x] 5.5 Add the darkness meter and local smoke puffs on mistakes.
   - _Requirements: R5, R6_
 
-- [ ] 6. Mission 1 (full)
-  - [ ] 6.1 Build the scene: scroll, jar with oil 0 to 5, − and + buttons, lantern weak and bright.
-  - [ ] 6.2 Handle oil < 3, oil > 3 (spill) and oil = 3 (room crossfade).
-  - [ ] 6.3 Reveal card ("A variable.") and "Back to the hallway" that sets darkness to 75%.
+- [x] 6. Mission 1 (full)
+  - [x] 6.1 Build the scene: scroll, jar with oil 0 to 5, − and + buttons, lantern weak and bright.
+  - [x] 6.2 Handle oil < 3, oil > 3 (spill) and oil = 3 (room crossfade).
+  - [x] 6.3 Reveal card ("A variable.") and "Back to the hallway" that sets darkness to 75%.
   - _Requirements: R5, R7_
 
 - [ ] 7. Mission JSON schema, validation tests and `grimoire-guard` hook

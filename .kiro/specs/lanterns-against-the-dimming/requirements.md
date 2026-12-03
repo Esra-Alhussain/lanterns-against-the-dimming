@@ -16,6 +16,7 @@ Deadline: Dec 4, 2026, 2:00 p.m. PT (Kiroween 2026, Costume Contest).
 - Art ships as `.jpg` for intro, room and ending images and `.png` for objects, hand, Ember and UI pieces. The art loader accepts either extension by base name (plan section 9). Only `.jpg` files exist today, and no `obj-*` files exist yet, so placeholders cover those until the art arrives.
 - Mission 4's Spellbook shows `var oil = 3` above `repeat(N)`, exactly as written in section 7.
 - The Mission 4 dial goes from 1 to 120 (the plan said 1 to 100), so a pull with more than 100 lanterns can happen and shows "Too many!".
+- Mission 1: the oil buttons move one step at a time, so the player always passes 3 on the way up. To make "Too much!" reachable, the reveal card appears only after the oil has stayed at 3 for 1.5 seconds. Changing the oil in that time cancels the success.
 - Vite `base` is `/lanterns-against-the-dimming/` for GitHub Pages.
 - Hint and reveal lines are limited to 15 words. Words are counted by splitting on whitespace, and a `{N}` placeholder counts as one word.
 - Sounds are optional files in `public/audio/`. If none exist, the game stays silent.
@@ -94,7 +95,7 @@ Deadline: Dec 4, 2026, 2:00 p.m. PT (Kiroween 2026, Costume Contest).
 4. THE Spellbook SHALL show `var oil = N`.
 5. WHEN oil < 3, THE lantern SHALL look weak, smoke SHALL leak, the line SHALL be purple, and the hint SHALL read "The lantern looks weak. Is there enough oil?"
 6. WHEN oil > 3, THE oil SHALL spill over the jar, the line SHALL be purple, and the hint SHALL read "Too much! The oil is spilling."
-7. WHEN oil = 3, THE lantern SHALL be bright, the room SHALL be lit, the line SHALL be amber, and the reveal card SHALL show ITS REAL NAME, "A variable.", "A variable is a labeled jar that holds a value." and a "Back to the hallway" button.
+7. WHEN oil = 3, THE lantern SHALL be bright, the room SHALL be lit with a warm bloom, and the line SHALL be amber. IF the oil is still 3 after 1.5 seconds, THEN the reveal card SHALL show ITS REAL NAME, "A variable.", "A variable is a labeled jar that holds a value." and a "Back to the hallway" button.
 8. WHEN the reveal card is dismissed, THE game SHALL mark Mission 1 done and set darkness to 75%.
 
 ### R8. Mission data and validation

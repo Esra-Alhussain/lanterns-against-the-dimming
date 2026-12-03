@@ -1,0 +1,385 @@
+/* Game feel: pulses, oil jar, lantern flame, brass buttons and the success bloom. */
+
+/* Objects pulse softly while the lantern light is on them. */
+.prop[data-lit='true'] {
+  animation: lit-pulse 1.6s ease-in-out infinite;
+}
+
+.light-object[data-lit='true'] {
+  animation: lit-box-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes lit-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(255, 181, 71, 0.4));
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(255, 181, 71, 0.9));
+    transform: translate(-50%, -50%) scale(1.035);
+  }
+}
+
+@keyframes lit-box-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+[data-motion='off'] .prop[data-lit='true'],
+[data-motion='off'] .light-object[data-lit='true'] {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prop[data-lit='true'],
+  .light-object[data-lit='true'] {
+    animation: none;
+  }
+}
+
+/* Jar with oil drawn in code. */
+.oil-jar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.oil-jar__glass {
+  width: 100%;
+  height: 100%;
+  border-radius: 18% 18% 24% 24% / 10% 10% 16% 16%;
+  border: 3px solid rgba(220, 235, 255, 0.55);
+  border-top-width: 6px;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.04) 40%,
+    rgba(255, 255, 255, 0.12)
+  );
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.15);
+}
+
+/* The inside of the jar, where the oil is drawn. */
+.oil-jar__inside {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 14%;
+  bottom: 6%;
+  border-radius: 0 0 20% 20%;
+  overflow: hidden;
+}
+
+.oil-jar__oil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #ffd27a, var(--lantern-deep));
+  box-shadow: 0 0 18px rgba(255, 181, 71, 0.7);
+  transition: height 0.5s ease;
+}
+
+/* A thin line at the level the lantern needs. */
+.oil-jar__mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px dashed rgba(255, 255, 255, 0.55);
+}
+
+.oil-jar__drip {
+  position: absolute;
+  top: 12%;
+  width: 7%;
+  height: 22%;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(180deg, #ffd27a, var(--lantern-deep));
+  transform-origin: top;
+  animation: oil-drip 1.8s ease-in infinite;
+}
+
+.oil-jar__drip--left {
+  left: 6%;
+}
+
+.oil-jar__drip--right {
+  right: 6%;
+  animation-delay: 0.7s;
+}
+
+@keyframes oil-drip {
+  0% {
+    transform: scaleY(0.2);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(1) translateY(60%);
+    opacity: 0;
+  }
+}
+
+.oil-jar__puddle {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  height: 8%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 181, 71, 0.9), rgba(232, 137, 43, 0.5) 60%, transparent 72%);
+  transition: width 0.5s ease;
+}
+
+[data-motion='off'] .oil-jar__drip {
+  animation: none;
+}
+
+[data-motion='off'] .oil-jar__oil,
+[data-motion='off'] .oil-jar__puddle {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oil-jar__drip {
+    animation: none;
+  }
+  .oil-jar__oil,
+  .oil-jar__puddle {
+    transition: none;
+  }
+}
+
+/* Lantern with a flickering flame and leaking smoke. */
+.lantern-prop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.lantern-prop__layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.8s ease;
+}
+
+.lantern-prop__layer--bright {
+  opacity: 0;
+}
+
+.lantern-prop[data-bright='true'] .lantern-prop__layer--bright {
+  opacity: 1;
+}
+
+.lantern-prop[data-bright='true'] .lantern-prop__layer--weak {
+  opacity: 0;
+}
+
+.lantern-prop__shape {
+  width: 100%;
+  height: 100%;
+  border-radius: 30% 30% 12% 12%;
+  border: 3px solid #8a6a3a;
+  background: linear-gradient(180deg, rgba(90, 70, 48, 0.9), rgba(42, 33, 22, 0.9));
+}
+
+.lantern-prop__shape--bright {
+  background: linear-gradient(180deg, rgba(255, 210, 122, 0.55), rgba(232, 137, 43, 0.5));
+  box-shadow: 0 0 40px 8px rgba(255, 181, 71, 0.6);
+}
+
+.lantern-prop__flame {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 22%;
+  height: 34%;
+  transform: translate(-50%, -50%);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 70%, #fff3cf, var(--lantern) 55%, transparent 75%);
+  filter: blur(1.5px);
+  opacity: 0.45;
+  transition:
+    width 0.8s ease,
+    height 0.8s ease,
+    opacity 0.8s ease;
+  animation: flame-flicker 0.9s ease-in-out infinite alternate;
+}
+
+.lantern-prop[data-bright='true'] .lantern-prop__flame {
+  width: 38%;
+  height: 52%;
+  opacity: 1;
+  box-shadow: 0 0 36px 14px rgba(255, 181, 71, 0.65);
+}
+
+@keyframes flame-flicker {
+  0% {
+    transform: translate(-50%, -50%) scale(1, 1) rotate(-2deg);
+  }
+  35% {
+    transform: translate(-50%, -52%) scale(0.94, 1.08) rotate(2deg);
+  }
+  70% {
+    transform: translate(-50%, -49%) scale(1.04, 0.95) rotate(-1deg);
+  }
+  100% {
+    transform: translate(-50%, -51%) scale(0.97, 1.1) rotate(1.5deg);
+  }
+}
+
+.lantern-prop__leak {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 0;
+  height: 0;
+}
+
+.lantern-prop__leak span {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 107, 217, 0.8), transparent 70%);
+  opacity: 0;
+  animation: smoke-rise 2.6s ease-out infinite;
+}
+
+.lantern-prop__leak span:nth-child(2) {
+  animation-delay: 0.9s;
+  margin-left: -38px;
+}
+
+.lantern-prop__leak span:nth-child(3) {
+  animation-delay: 1.7s;
+  margin-left: -8px;
+}
+
+[data-motion='off'] .lantern-prop__flame {
+  animation: none;
+}
+
+[data-motion='off'] .lantern-prop__leak span {
+  animation: none;
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lantern-prop__flame {
+    animation: none;
+  }
+  .lantern-prop__leak span {
+    animation: none;
+    opacity: 0.45;
+  }
+}
+
+/* Brass - and + buttons. */
+.brass-button {
+  position: absolute;
+  z-index: 4;
+  width: clamp(48px, 5.2vw, 72px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 3px solid #5b3d12;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #d9a441 45%, #8a5a14 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.6),
+    inset 0 -4px 6px rgba(60, 35, 5, 0.55),
+    0 4px 10px rgba(0, 0, 0, 0.6);
+  color: #3a2208;
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.7);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.brass-button:hover:not(:disabled) {
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.6),
+    inset 0 -4px 6px rgba(60, 35, 5, 0.55),
+    0 0 22px 4px rgba(255, 181, 71, 0.75);
+}
+
+.brass-button:active:not(:disabled) {
+  transform: translate(-50%, -46%) scale(0.94);
+}
+
+.brass-button:disabled {
+  filter: grayscale(0.7) brightness(0.7);
+  cursor: default;
+}
+
+/* Warm bloom when the player succeeds. */
+.bloom {
+  position: absolute;
+  z-index: 5;
+  width: 160%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.1);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 150, 0.95), rgba(255, 181, 71, 0.55) 30%, transparent 62%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+  animation: bloom-out 2.2s ease-out forwards;
+}
+
+@keyframes bloom-out {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes bloom-soft {
+  0% {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+  }
+}
+
+[data-motion='off'] .bloom {
+  animation: bloom-soft 2.2s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom {
+    animation: bloom-soft 2.2s ease-out forwards;
+  }
+}

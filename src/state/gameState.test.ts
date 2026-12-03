@@ -13,7 +13,7 @@ const run = (actions: GameAction[], from: GameState = initialState) =>
   actions.reduce(gameReducer, from);
 
 const withM1Done = () =>
-  run([{ type: 'setOil', oil: 3 }, { type: 'completeMission', mission: 'm1' }]);
+  run([{ type: 'setOil', oil: 3 }, { type: 'revealM1' }, { type: 'completeMission', mission: 'm1' }]);
 
 const wakeMachine = (s: GameState) =>
   run([{ type: 'makeOne' }, { type: 'makeOne' }, { type: 'makeOne' }], s);
@@ -69,10 +69,16 @@ describe('mission 1 state', () => {
     expect(run([{ type: 'setOil', oil: -4 }]).m1.oil).toBe(0);
   });
 
-  it('is revealed only at exactly 3 oil and then locks the jar', () => {
-    expect(run([{ type: 'setOil', oil: 2 }]).m1.revealed).toBe(false);
-    expect(run([{ type: 'setOil', oil: 4 }]).m1.revealed).toBe(false);
-    const done = run([{ type: 'setOil', oil: 3 }]);
+  it('lets the oil go past 3 before the card is revealed', () => {
+    const s = run([{ type: 'setOil', oil: 3 }, { type: 'setOil', oil: 4 }]);
+    expect(s.m1.oil).toBe(4);
+    expect(s.m1.revealed).toBe(false);
+  });
+
+  it('reveals only when the oil is exactly 3, then locks the jar', () => {
+    expect(run([{ type: 'setOil', oil: 2 }, { type: 'revealM1' }]).m1.revealed).toBe(false);
+    expect(run([{ type: 'setOil', oil: 4 }, { type: 'revealM1' }]).m1.revealed).toBe(false);
+    const done = run([{ type: 'setOil', oil: 3 }, { type: 'revealM1' }]);
     expect(done.m1.revealed).toBe(true);
     expect(gameReducer(done, { type: 'setOil', oil: 5 }).m1.oil).toBe(3);
   });

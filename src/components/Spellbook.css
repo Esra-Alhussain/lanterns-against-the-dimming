@@ -1,17 +1,44 @@
-/* The art is 2752x1536. The left page covers about x 22-47% and y 20-68% of it. */
+/*
+ * The Spellbook floats with no box around it: only the painted book (a transparent PNG),
+ * a golden glow and the code. The art is 1200x652. The left page covers about x 19-49%
+ * and y 10-68% of it, the right page about x 59-83%.
+ */
 .spellbook {
   position: relative;
   width: 100%;
-  aspect-ratio: 2752 / 1536;
+  aspect-ratio: 1200 / 652;
   container-type: inline-size;
   color: var(--ink);
+  animation: book-float 6s ease-in-out infinite;
+}
+
+@keyframes book-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.4deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.4deg);
+  }
 }
 
 .spellbook__art {
   position: absolute;
   inset: 0;
+  animation: book-glow 4s ease-in-out infinite;
 }
 
+@keyframes book-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 14px rgba(255, 181, 71, 0.45)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(255, 181, 71, 0.8)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+  }
+}
+
+/* Shown only if the book art is missing. */
 .spellbook__art-placeholder {
   width: 100%;
   height: 100%;
@@ -22,14 +49,14 @@
 
 .spellbook__code {
   position: absolute;
-  left: 23%;
-  top: 22%;
-  width: 24%;
-  height: 44%;
+  left: 19.5%;
+  top: 10%;
+  width: 31%;
+  height: 58%;
   margin: 0;
-  overflow: hidden;
+  overflow: visible;
   font-family: var(--font-code);
-  font-size: 2.1cqw;
+  font-size: max(20px, 2.6cqw);
   line-height: 1.7;
   white-space: pre;
 }
@@ -47,14 +74,14 @@
 
 /* Correct line: warm amber glow. */
 .spellbook__line[data-status='ok'] {
-  background: rgba(255, 181, 71, 0.38);
+  background: rgba(255, 181, 71, 0.45);
   border-left-color: var(--lantern-deep);
-  box-shadow: 0 0 12px 2px rgba(255, 181, 71, 0.55);
+  box-shadow: 0 0 14px 3px rgba(255, 181, 71, 0.65);
 }
 
 /* Line linked to the current mistake: smoky purple highlight and a small wisp. */
 .spellbook__line[data-status='error'] {
-  background: rgba(139, 107, 217, 0.32);
+  background: rgba(139, 107, 217, 0.36);
   border-left-color: var(--smoke);
 }
 
@@ -84,31 +111,19 @@
   }
 }
 
-[data-motion='off'] .spellbook__wisp {
-  animation: none;
-  opacity: 0.6;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spellbook__wisp {
-    animation: none;
-    opacity: 0.6;
-  }
-}
-
 /* Notes on the right-hand page. */
 .spellbook__captions {
   position: absolute;
-  left: 54%;
-  top: 22%;
-  width: 20%;
-  height: 44%;
+  left: 59%;
+  top: 10%;
+  width: 24%;
+  height: 58%;
   margin: 0;
   padding: 0 0 0 1.1em;
   overflow: hidden;
   font-family: var(--font-body);
-  font-size: 1.9cqw;
-  line-height: 1.5;
+  font-size: max(18px, 2.2cqw);
+  line-height: 1.45;
 }
 
 .spellbook__captions li {
@@ -128,11 +143,41 @@
   border: 0;
 }
 
-/* Phone: a plain parchment sheet with normal-size text instead of the painted book. */
+/* Calm mode and reduced motion: no floating, no pulsing glow, no rising wisps. */
+[data-motion='off'] .spellbook,
+[data-motion='off'] .spellbook__art {
+  animation: none;
+}
+
+[data-motion='off'] .spellbook__art {
+  filter: drop-shadow(0 0 20px rgba(255, 181, 71, 0.6)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+}
+
+[data-motion='off'] .spellbook__wisp {
+  animation: none;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spellbook,
+  .spellbook__art {
+    animation: none;
+  }
+  .spellbook__art {
+    filter: drop-shadow(0 0 20px rgba(255, 181, 71, 0.6)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+  }
+  .spellbook__wisp {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Phone: a parchment sheet with normal-size text instead of the painted book. */
 @media (max-width: 700px) {
   .spellbook {
     aspect-ratio: auto;
     container-type: normal;
+    animation: none;
     padding: 1rem 1.25rem 1.5rem;
     border-radius: 18px 18px 0 0;
     background: var(--parchment);
@@ -148,10 +193,11 @@
     position: static;
     width: auto;
     height: auto;
-    font-size: 1rem;
+    font-size: 20px;
   }
 
   .spellbook__captions {
     margin-top: 0.75rem;
+    font-size: 18px;
   }
 }
