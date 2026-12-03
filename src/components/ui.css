@@ -344,7 +344,7 @@
   position: absolute;
   z-index: 4;
   width: clamp(80px, 11vw, 150px);
-  aspect-ratio: 1376 / 1050;
+  aspect-ratio: 1200 / 828;
   transform: translate(-50%, -50%);
   pointer-events: none;
   filter: drop-shadow(0 0 14px rgba(255, 181, 71, 0.55));
