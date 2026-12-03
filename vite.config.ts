@@ -20,7 +20,9 @@ export default defineConfig({
         globIgnores: ['art/**'],
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.pathname.startsWith(`${base}art/`),
+            // A RegExp is written into sw.js as a literal. A function using `base` would not work there,
+            // because the service worker file does not contain this config's variables.
+            urlPattern: /\/lanterns-against-the-dimming\/art\//,
             handler: 'NetworkFirst',
             options: {
               cacheName: 'game-art',
