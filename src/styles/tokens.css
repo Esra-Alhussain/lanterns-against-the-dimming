@@ -1,0 +1,18 @@
+:root {
+  --night: #0e1220;
+  --deepest: #05070d;
+  --panel: #161c30;
+  --line: #2a3352;
+  --lantern: #ffb547;
+  --lantern-deep: #e8892b;
+  --dimming: #3c2a6b;
+  --smoke: #8b6bd9;
+  --parchment: #efe7d4;
+  --ink: #2a2116;
+  --text: #eef0f7;
+  --text-dim: #9aa3bd;
+
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, monospace;
+}
