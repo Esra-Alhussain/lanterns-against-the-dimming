@@ -9,11 +9,11 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - Deploy an empty page and confirm the public URL works.
   - _Requirements: R1, R14.1_
 
-- [ ] 2. Game state and scene router
-  - [ ] 2.1 Define `GameState`, reducer and actions (progress, darkness, calm mode, mission values).
-  - [ ] 2.2 Add `storage.ts` with `localStorage` in try/catch and shape validation.
-  - [ ] 2.3 Add scene router in `App.tsx` with stub scenes.
-  - [ ] 2.4 Write reducer and storage tests (darkness 100/75/50, door 4 lock, bad data fallback).
+- [x] 2. Game state and scene router
+  - [x] 2.1 Define `GameState`, reducer and actions (progress, darkness, calm mode, mission values).
+  - [x] 2.2 Add `storage.ts` with `localStorage` in try/catch and shape validation.
+  - [x] 2.3 Add scene router in `App.tsx` with stub scenes.
+  - [x] 2.4 Write reducer and storage tests (darkness 100/75/50, door 4 lock, bad data fallback).
   - _Requirements: R2_
 
 - [ ] 3. Lantern light system, hand and placeholder art loader
