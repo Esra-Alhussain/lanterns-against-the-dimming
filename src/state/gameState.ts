@@ -5,7 +5,7 @@ export const OIL_MIN = 0;
 export const OIL_MAX = 5;
 export const OIL_TARGET = 3;
 export const DIAL_MIN = 1;
-export const DIAL_MAX = 100;
+export const DIAL_MAX = 120;
 export const LANTERN_TARGET = 100;
 export const MACHINE_WAKE_AT = 3;
 

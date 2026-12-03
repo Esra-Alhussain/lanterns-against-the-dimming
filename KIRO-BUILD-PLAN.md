@@ -96,7 +96,7 @@ Then a title card: **"Lanterns Against the Dimming"**, a button **"Light the fir
 - Background `room-workshop-dark.jpg` → crossfades to `room-workshop-lit.jpg` on success.
 - Scroll: **"The city needs 100 lanterns before midnight."**
 - Step 1 (feel the pain): a **"Make one lantern"** button. Each press adds 1 to a lantern counter "Lanterns made: N / 100". After 3 presses, Ember: **"This will take all night… try the machine."** The machine (`obj-machine.png`) starts to glow.
-- Step 2: the machine has a dial (number drawn in code, 1–100) with −1/+1 and −10/+10 controls and a **"Pull"** lever.
+- Step 2: the machine has a dial (number drawn in code, 1–120) with −1/+1 and −10/+10 controls and a **"Pull"** lever.
 - Spellbook:
   ```
   var oil = 3

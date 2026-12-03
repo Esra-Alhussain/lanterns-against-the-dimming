@@ -31,12 +31,12 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - [x] 4.4 Write `generate.test.ts`.
   - _Requirements: R4_
 
-- [ ] 5. Mission 4 (full), the best demo moment
-  - [ ] 5.1 Build the scene: scroll, "Make one lantern" counter, Ember hint after 3 presses, machine glow.
-  - [ ] 5.2 Add dial with −1/+1/−10/+10 and the Pull lever.
-  - [ ] 5.3 Handle N < 100 (including N = 99 hint), N > 100, and N = 100 with city crossfade.
-  - [ ] 5.4 Add `RevealCard` ("A loop.") and the "Continue" action that sets darkness to 50%.
-  - [ ] 5.5 Add the darkness meter and local smoke puffs on mistakes.
+- [x] 5. Mission 4 (full), the best demo moment
+  - [x] 5.1 Build the scene: scroll, "Make one lantern" counter, Ember hint after 3 presses, machine glow.
+  - [x] 5.2 Add dial (1 to 120) with −1/+1/−10/+10 and the Pull lever.
+  - [x] 5.3 Handle N < 100 (including N = 99 hint), N from 101 to 120, and N = 100 with city crossfade.
+  - [x] 5.4 Add `RevealCard` ("A loop.") and the "Continue" action that sets darkness to 50%.
+  - [x] 5.5 Add the darkness meter and local smoke puffs on mistakes.
   - _Requirements: R5, R6_
 
 - [ ] 6. Mission 1 (full)

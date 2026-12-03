@@ -173,3 +173,37 @@
 .corner-button:hover {
   border-color: var(--lantern);
 }
+
+/* Lit version of the room, faded in over the dark one. */
+.scene-frame__lit {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.scene-frame__lit[data-on='true'] {
+  opacity: 1;
+}
+
+.scene-frame__placeholder--lit {
+  background: radial-gradient(circle at 50% 60%, #6b4a22, #2a2116 70%);
+}
+
+.scene-frame__dark[data-lit='true'] {
+  opacity: 0;
+  animation: none;
+  transition: opacity 1.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-frame__lit,
+  .scene-frame__dark[data-lit='true'] {
+    transition: none;
+  }
+}
+
+[data-motion='off'] .scene-frame__lit,
+[data-motion='off'] .scene-frame__dark[data-lit='true'] {
+  transition: none;
+}

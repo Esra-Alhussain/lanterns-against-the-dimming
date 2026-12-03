@@ -48,7 +48,7 @@ describe('mission4Code', () => {
   });
 
   it('marks repeat as a mistake after a wrong pull', () => {
-    for (const pulled of [1, 50, 99]) {
+    for (const pulled of [1, 50, 99, 101, 120]) {
       const lines = mission4Code(m4({ machineAwake: true, dial: pulled, pulled }));
       expect(lines[MISSION4_REPEAT_LINE].status).toBe('error');
     }

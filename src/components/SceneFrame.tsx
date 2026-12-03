@@ -5,11 +5,16 @@ import { Hand } from './Hand';
 import { GLOW_REACH, circleTouchesRect, lightDiameter } from './lightMath';
 import { SceneFrameContext, type SceneFrameApi } from './sceneFrameContext';
 import './SceneFrame.css';
+import './ui.css';
 
 interface SceneFrameProps {
   /** Base name of the background art, for example "room-bench-dark". */
   background: string;
   children?: ReactNode;
+  /** Base name of the lit version of the room. It fades in over the dark one when lit is true. */
+  litBackground?: string;
+  /** When true the lit room fades in and the darkness fades away. */
+  lit?: boolean;
   /** Navigation controls drawn above the darkness, such as a CornerButton. */
   corner?: ReactNode;
   /** Set to false for scenes that are fully lit (for example the ending). */
@@ -20,7 +25,7 @@ interface SceneFrameProps {
  * Full-screen scene: background art, objects, a dark overlay with a soft circle of light
  * that follows the pointer or finger, and the lantern hand in the bottom-right corner.
  */
-export function SceneFrame({ background, children, corner, dark = true }: SceneFrameProps) {
+export function SceneFrame({ background, litBackground, lit = false, children, corner, dark = true }: SceneFrameProps) {
   const { state } = useGame();
   const calm = state.calmMode;
 
@@ -135,9 +140,18 @@ export function SceneFrame({ background, children, corner, dark = true }: SceneF
             fit="cover"
             placeholder={<div className="scene-frame__placeholder" />}
           />
+          {litBackground && (
+            <div className="scene-frame__lit" data-on={lit}>
+              <ArtImage
+                name={litBackground}
+                fit="cover"
+                placeholder={<div className="scene-frame__placeholder scene-frame__placeholder--lit" />}
+              />
+            </div>
+          )}
         </div>
         <div className="scene-frame__content">{children}</div>
-        {dark && <div className="scene-frame__dark" aria-hidden="true" />}
+        {dark && <div className="scene-frame__dark" data-lit={lit} aria-hidden="true" />}
         {corner}
         <Hand />
       </div>

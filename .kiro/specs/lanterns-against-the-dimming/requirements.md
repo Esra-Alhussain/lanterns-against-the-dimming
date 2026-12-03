@@ -14,6 +14,7 @@ Deadline: Dec 4, 2026, 2:00 p.m. PT (Kiroween 2026, Costume Contest).
 
 - Art ships as `.jpg` for intro, room and ending images and `.png` for objects, hand, Ember and UI pieces. The art loader accepts either extension by base name (plan section 9). Only `.jpg` files exist today, and no `obj-*` files exist yet, so placeholders cover those until the art arrives.
 - Mission 4's Spellbook shows `var oil = 3` above `repeat(N)`, exactly as written in section 7.
+- The Mission 4 dial goes from 1 to 120 (the plan said 1 to 100), so a pull with more than 100 lanterns can happen and shows "Too many!".
 - Vite `base` is `/lanterns-against-the-dimming/` for GitHub Pages.
 - Hint and reveal lines are limited to 15 words. Words are counted by splitting on whitespace, and a `{N}` placeholder counts as one word.
 - Sounds are optional files in `public/audio/`. If none exist, the game stays silent.
@@ -71,7 +72,7 @@ Deadline: Dec 4, 2026, 2:00 p.m. PT (Kiroween 2026, Costume Contest).
 2. THE scroll SHALL read "The city needs 100 lanterns before midnight."
 3. THE scene SHALL offer a "Make one lantern" button. Each press SHALL add 1 to "Lanterns made: N / 100".
 4. WHEN the button has been pressed 3 times, THE Ember hint SHALL read "This will take all night… try the machine." AND the machine SHALL start to glow.
-5. THE machine SHALL have a dial (1 to 100), −1/+1 and −10/+10 controls, and a "Pull" lever.
+5. THE machine SHALL have a dial (1 to 120), −1/+1 and −10/+10 controls, and a "Pull" lever.
 6. THE Spellbook SHALL show:
    ```
    var oil = 3
@@ -81,7 +82,7 @@ Deadline: Dec 4, 2026, 2:00 p.m. PT (Kiroween 2026, Costume Contest).
    ```
 7. WHEN the player pulls with N < 100, THE counter SHALL show N/100, the city SHALL keep dark windows, and the `repeat(N)` line SHALL be purple.
 8. WHEN N = 99, THE hint SHALL read "One window is still dark. Count again?" OTHERWISE for N < 100 it SHALL read "Only N lanterns. The city needs 100."
-9. WHEN the player pulls with N > 100, THE hint SHALL read "Too many! Lanterns are piling up on the floor." AND the `repeat(N)` line SHALL be purple.
+9. WHEN the player pulls with N from 101 to 120, THE hint SHALL read "Too many! Lanterns are piling up on the floor." AND the `repeat(N)` line SHALL be purple.
 10. WHEN the player pulls with N = 100, THE city SHALL light up (crossfade), the line SHALL be amber, and the reveal card SHALL show ITS REAL NAME, "A loop.", "A loop does the same job again and again, so you don't have to." and a "Continue" button.
 11. WHEN the reveal card is dismissed, THE game SHALL mark Mission 4 done and set darkness to 50%.
 

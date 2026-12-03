@@ -104,9 +104,9 @@ describe('mission 4 state', () => {
     expect(s.m4.pulled).toBeNull();
   });
 
-  it('keeps the dial between 1 and 100', () => {
+  it('keeps the dial between 1 and 120', () => {
     const awake = wakeMachine(initialState);
-    expect(gameReducer(awake, { type: 'setDial', dial: 500 }).m4.dial).toBe(100);
+    expect(gameReducer(awake, { type: 'setDial', dial: 500 }).m4.dial).toBe(120);
     expect(gameReducer(awake, { type: 'setDial', dial: -5 }).m4.dial).toBe(1);
   });
 
@@ -116,9 +116,17 @@ describe('mission 4 state', () => {
     expect(s.m4.revealed).toBe(false);
   });
 
+  it('records a pull of more than 100 without revealing', () => {
+    const s = run([{ type: 'setDial', dial: 120 }, { type: 'pull' }], wakeMachine(initialState));
+    expect(s.m4.pulled).toBe(120);
+    expect(s.m4.revealed).toBe(false);
+    const again = gameReducer(gameReducer(s, { type: 'setDial', dial: 100 }), { type: 'pull' });
+    expect(again.m4.revealed).toBe(true);
+  });
+
   it('reveals only when pulled at exactly 100', () => {
-    const over = run([{ type: 'setDial', dial: 100 }, { type: 'pull' }], wakeMachine(initialState));
-    expect(over.m4.revealed).toBe(true);
+    const exact = run([{ type: 'setDial', dial: 100 }, { type: 'pull' }], wakeMachine(initialState));
+    expect(exact.m4.revealed).toBe(true);
   });
 });
 
