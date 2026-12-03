@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CornerButton } from '../components/CornerButton';
 import { DarknessMeter } from '../components/DarknessMeter';
+import { Ember } from '../components/Ember';
 import { HintRibbon } from '../components/HintRibbon';
 import { LanternPile } from '../components/LanternPile';
 import { Prop } from '../components/Prop';
@@ -58,6 +59,7 @@ export function Mission4() {
           <p className="scroll-note">{MISSION4_TEXT.scroll}</p>
           <SpellbookDock lines={mission4Code(m4)} />
           {puffs > 0 && <SmokePuff key={puffs} x={MACHINE.x} y={MACHINE.y - 10} />}
+          <Ember x={12} y={76} />
           <div className="bottom-stack">
             <HintRibbon text={mission4Hint(m4)} />
             <div className="control-panel">

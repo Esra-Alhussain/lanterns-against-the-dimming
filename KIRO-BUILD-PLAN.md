@@ -63,7 +63,7 @@ Fonts: **Fraunces** (headings), **Nunito** (body), **JetBrains Mono** (code). Lo
 - Mistakes add a local puff of smoke in the scene, not a meter change.
 
 ### 6.4 Ember the moth
-- Companion (`ember-idle.png`, `ember-fly.png`) who flies to the area of interest and shows one-sentence hints in a small parchment ribbon. Appears on every scene.
+- Companion (`ember-idle.png`, animated in code with a hover and a wing flutter) who flies to the area of interest and shows one-sentence hints in a small parchment ribbon. Appears on every scene.
 
 ## 7. Scenes and exact text
 
@@ -136,7 +136,7 @@ Then a title card: **"Lanterns Against the Dimming"**, a button **"Light the fir
 | room-bench-dark.jpg, room-bench-lit.jpg | Mission 1 |
 | room-workshop-dark.jpg, room-workshop-lit.jpg | Mission 4 |
 | obj-jar.png, obj-lantern-weak.png, obj-lantern-bright.png, obj-machine.png, obj-scroll.png | Missions |
-| hand-lantern.png, ember-idle.png, ember-fly.png | Everywhere |
+| hand-lantern.png, ember-idle.png | Everywhere |
 | ui-spellbook.png, ui-banner.png, ui-hint-ribbon.png, ui-reveal-card.png, ui-darkness-vial.png | UI |
 | end-city-lit.jpg | Ending |
 

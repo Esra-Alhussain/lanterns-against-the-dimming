@@ -96,7 +96,7 @@ The `grimoire-guard` hook runs the validator through a script `npm run validate:
 `RevealCard` shows "ITS REAL NAME", the title, a reveal line of at most 15 words, and a single button. It is the only place programming words appear. It is rendered only when the mission's success condition holds.
 
 ## Ember and sound
-`Ember` is an absolutely positioned component with `idle` and `fly` images. It moves to a target (percent coordinates) with a CSS transition and shows the current hint in the ribbon (`ui-hint-ribbon`). Hints are queued so only one shows at a time. `sound.ts` creates `Audio` elements lazily after the first user gesture and does nothing if the files are missing or calm mode demands softer volume.
+`Ember` is an absolutely positioned component with one image (`ember-idle`). The flying look is done in code: a gentle hover plus a quick wing flutter (CSS, off in calm mode and under reduced motion). It moves to a target (percent coordinates) with a CSS transition and shows the current hint in the ribbon (`ui-hint-ribbon`). Hints are queued so only one shows at a time. `sound.ts` creates `Audio` elements lazily after the first user gesture and does nothing if the files are missing or calm mode demands softer volume.
 
 ## Responsive and accessibility
 - Desktop: scene and Spellbook side by side. Under 700px: the Spellbook becomes a bottom sheet toggled by a button.

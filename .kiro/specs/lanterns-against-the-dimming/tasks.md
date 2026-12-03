@@ -71,7 +71,7 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - _Requirements: R11_
 
 - [ ] 11. Ember companion, hints and soft sounds
-  - [ ] 11.1 Build `Ember` with idle and fly images, movement to the area of interest and the hint ribbon.
+  - [ ] 11.1 Build `Ember` from the idle image with a code-made hover and wing flutter, movement to the area of interest and the hint ribbon.
   - [ ] 11.2 Connect hints from the mission JSON and the locked-door message.
   - [ ] 11.3 Add soft sounds that start after a user gesture and respect calm mode.
   - _Requirements: R12_

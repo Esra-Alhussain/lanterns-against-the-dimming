@@ -12,6 +12,7 @@ Deadline: Dec 4, 2026, 2:00 p.m. PT (Kiroween 2026, Costume Contest).
 
 ## Decisions made where the plan was open
 
+- There is no `ember-fly` image. Ember is one image (`ember-idle`) animated in code.
 - Art ships as `.jpg` for intro, room and ending images and `.png` for objects, hand, Ember and UI pieces. The art loader accepts either extension by base name (plan section 9). Only `.jpg` files exist today, and no `obj-*` files exist yet, so placeholders cover those until the art arrives.
 - Mission 4's Spellbook shows `var oil = 3` above `repeat(N)`, exactly as written in section 7.
 - The Mission 4 dial goes from 1 to 120 (the plan said 1 to 100), so a pull with more than 100 lanterns can happen and shows "Too many!".
@@ -131,7 +132,7 @@ Deadline: Dec 4, 2026, 2:00 p.m. PT (Kiroween 2026, Costume Contest).
 6. THE repo SHALL contain `/android/LanternMaker.kt` with real Compose code.
 
 ### R12. Ember the moth, hints and sound
-1. EMBER SHALL appear in every scene using idle and fly images, fly to the area of interest, and show hints of at most 15 words in the parchment ribbon.
+1. EMBER SHALL appear in every scene using the `ember-idle` image with a hover and wing-flutter animation done in code (no separate flying image), fly to the area of interest, and show hints of at most 15 words in the parchment ribbon.
 2. THE game SHALL play optional soft sounds and SHALL respect browser muted-autoplay rules (start sound only after a user gesture).
 3. WHILE calm mode is on, THE game SHALL use soft sounds only.
 

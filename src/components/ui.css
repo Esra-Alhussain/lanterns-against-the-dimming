@@ -338,3 +338,73 @@
   font-weight: 700;
   pointer-events: none;
 }
+
+/* Ember the moth: hover and wing flutter are made in code. */
+.ember {
+  position: absolute;
+  z-index: 4;
+  width: clamp(80px, 11vw, 150px);
+  aspect-ratio: 1376 / 1050;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(255, 181, 71, 0.55));
+  transition:
+    left 1.4s ease-in-out,
+    top 1.4s ease-in-out;
+}
+
+.ember__hover {
+  width: 100%;
+  height: 100%;
+  animation: ember-hover 3.4s ease-in-out infinite;
+}
+
+.ember__flutter {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 65%;
+  animation: ember-flutter 0.22s ease-in-out infinite alternate;
+}
+
+.ember__placeholder {
+  width: 60%;
+  height: 60%;
+  margin: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3cf, var(--lantern) 60%, transparent 72%);
+}
+
+@keyframes ember-hover {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes ember-flutter {
+  from {
+    transform: scaleX(1) skewY(0deg);
+  }
+  to {
+    transform: scaleX(0.9) skewY(-1.5deg);
+  }
+}
+
+[data-motion='off'] .ember,
+[data-motion='off'] .ember__hover,
+[data-motion='off'] .ember__flutter {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ember,
+  .ember__hover,
+  .ember__flutter {
+    animation: none;
+    transition: none;
+  }
+}
