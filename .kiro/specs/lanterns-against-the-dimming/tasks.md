@@ -58,9 +58,9 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - [x] 8.3 Add the zoom-and-fade walk-in transition.
   - _Requirements: R9_
 
-- [ ] 9. Storybook intro, title card and Calm mode
-  - [ ] 9.1 Build the four-image intro with Ken Burns zoom, fades, ~7 s timing, tap to continue and Skip.
-  - [ ] 9.2 Build the title card with "Light the first lantern" and the Calm mode toggle and note.
+- [x] 9. Storybook intro, title card and Calm mode
+  - [x] 9.1 Build the four-image intro with Ken Burns zoom, fades, ~7 s timing, tap to continue and Skip.
+  - [x] 9.2 Build the title card with "Light the first lantern" and the Calm mode toggle and note.
   - _Requirements: R10, R3.5_
 
 - [ ] 10. Ending scene, `/android/LanternMaker.kt` and working phone mockup
