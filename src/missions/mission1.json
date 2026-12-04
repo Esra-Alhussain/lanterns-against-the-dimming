@@ -1,0 +1,35 @@
+{
+  "id": "mission1",
+  "door": 1,
+  "everydayName": "Memory jars",
+  "hiddenTerm": "variable",
+  "scroll": "The lantern needs 3 oil.",
+  "steps": [
+    {
+      "id": "fill-the-jar",
+      "description": "Pour exactly the right amount of oil into the jar.",
+      "failures": [
+        {
+          "id": "too-little",
+          "condition": "oil is less than 3",
+          "hint": "The lantern looks weak. Is there enough oil?",
+          "spellbookLine": 0
+        },
+        {
+          "id": "too-much",
+          "condition": "oil is more than 3",
+          "hint": "Too much! The oil is spilling.",
+          "spellbookLine": 0
+        }
+      ]
+    }
+  ],
+  "reveal": {
+    "label": "ITS REAL NAME",
+    "title": "A variable.",
+    "line": "A variable is a labeled jar that holds a value.",
+    "button": "Back to the hallway"
+  },
+  "art": ["room-bench-dark", "room-bench-lit", "hand-lantern", "ui-spellbook"],
+  "optionalArt": ["obj-jar", "obj-lantern-weak", "obj-lantern-bright", "obj-scroll"]
+}

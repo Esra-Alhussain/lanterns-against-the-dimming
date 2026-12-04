@@ -1,0 +1,53 @@
+{
+  "id": "mission4",
+  "door": 4,
+  "everydayName": "The repeat machine",
+  "hiddenTerm": "loop",
+  "scroll": "The city needs 100 lanterns before midnight.",
+  "steps": [
+    {
+      "id": "make-by-hand",
+      "description": "Make lanterns one at a time and feel how slow it is.",
+      "failures": [
+        {
+          "id": "by-hand",
+          "condition": "three lanterns made by hand",
+          "hint": "This will take all night… try the machine.",
+          "spellbookLine": 1
+        }
+      ]
+    },
+    {
+      "id": "set-the-machine",
+      "description": "Turn the dial to the right number and pull the lever.",
+      "failures": [
+        {
+          "id": "short",
+          "condition": "the dial is below 100",
+          "hint": "Only {N} lanterns. The city needs 100.",
+          "spellbookLine": 1
+        },
+        {
+          "id": "one-short",
+          "condition": "the dial is exactly 99",
+          "hint": "One window is still dark. Count again?",
+          "spellbookLine": 1
+        },
+        {
+          "id": "too-many",
+          "condition": "the dial is above 100",
+          "hint": "Too many! Lanterns are piling up on the floor.",
+          "spellbookLine": 1
+        }
+      ]
+    }
+  ],
+  "reveal": {
+    "label": "ITS REAL NAME",
+    "title": "A loop.",
+    "line": "A loop does the same job again and again, so you don't have to.",
+    "button": "Continue"
+  },
+  "art": ["room-workshop-dark", "room-workshop-lit", "hand-lantern", "ui-spellbook"],
+  "optionalArt": ["obj-machine", "obj-scroll"]
+}

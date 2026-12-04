@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "grimoire-guard",
+      "trigger": "PostFileSave",
+      "description": "When a file in src/missions/ is saved, validate every mission. Rejects a mission when a step has no failure state, a failure has no linked Spellbook line, a hint or reveal line is over 15 words, a programming word appears before the reveal card, or an art file is missing from public/art/. On failure it prints: The Dimming cannot advance without a player mistake. This puzzle is not haunted.",
+      "matcher": "src[\\\\/]missions[\\\\/]",
+      "action": {
+        "type": "command",
+        "command": "npm run validate:missions",
+        "timeout": 60
+      }
+    }
+  ]
+}

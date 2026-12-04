@@ -14,7 +14,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "validate:missions": "node scripts/validate-missions.mjs"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.3.0",

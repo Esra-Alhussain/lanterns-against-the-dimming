@@ -1,27 +1,24 @@
 import type { GameState } from '../state/gameState';
 import { LANTERN_TARGET } from '../state/gameState';
+import { hintFor, mission4 } from './missionData';
 
 type M4 = GameState['m4'];
 
-// Mission text. Task 7 moves these into mission4.json.
+// Mission text comes from mission4.json.
 export const MISSION4_TEXT = {
-  title: 'The repeat machine',
-  scroll: 'The city needs 100 lanterns before midnight.',
-  machineHint: 'This will take all night… try the machine.',
-  oneWindowDark: 'One window is still dark. Count again?',
-  tooMany: 'Too many! Lanterns are piling up on the floor.',
-  reveal: {
-    label: 'ITS REAL NAME',
-    title: 'A loop.',
-    line: "A loop does the same job again and again, so you don't have to.",
-    button: 'Continue',
-  },
+  title: mission4.everydayName,
+  scroll: mission4.scroll,
+  machineHint: hintFor(mission4, 'by-hand'),
+  oneWindowDark: hintFor(mission4, 'one-short'),
+  tooMany: hintFor(mission4, 'too-many'),
+  reveal: mission4.reveal,
 } as const;
 
+/** "Only {N} lanterns..." with the number filled in (and "lantern" for 1). */
 export function onlyLanterns(n: number): string {
-  return `Only ${n} ${n === 1 ? 'lantern' : 'lanterns'}. The city needs ${LANTERN_TARGET}.`;
+  const text = hintFor(mission4, 'short').replace('{N}', String(n));
+  return n === 1 ? text.replace('lanterns', 'lantern') : text;
 }
-
 /** Number shown on the counter: the last pull if the lever was pulled, otherwise lanterns made by hand. */
 export function lanternCount(m4: M4): number {
   return m4.pulled ?? m4.made;

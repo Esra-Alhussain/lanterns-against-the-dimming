@@ -45,11 +45,11 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - [x] 6.3 Reveal card ("A variable.") and "Back to the hallway" that sets darkness to 75%.
   - _Requirements: R5, R7_
 
-- [ ] 7. Mission JSON schema, validation tests and `grimoire-guard` hook
-  - [ ] 7.1 Write `schema.ts` with the `Mission` type, `validateMission` and `isWithinWordLimit`.
-  - [ ] 7.2 Move Mission 1 and Mission 4 text into `mission1.json` and `mission4.json` and read them in the scenes.
-  - [ ] 7.3 Write `schema.test.ts` for each rule and for both real missions.
-  - [ ] 7.4 Add `npm run validate:missions` and create the `grimoire-guard` hook in `.kiro/hooks/` (trigger: save in `src/missions/`; failure message from the plan).
+- [x] 7. Mission JSON schema, validation tests and `grimoire-guard` hook
+  - [x] 7.1 Write `schema.ts` with the `Mission` type, `validateMission` and `isWithinWordLimit`.
+  - [x] 7.2 Move Mission 1 and Mission 4 text into `mission1.json` and `mission4.json` and read them in the scenes.
+  - [x] 7.3 Write `schema.test.ts` for each rule and for both real missions.
+  - [x] 7.4 Add `npm run validate:missions` and create the `grimoire-guard` hook in `.kiro/hooks/` (trigger: save in `src/missions/`; failure message from the plan).
   - _Requirements: R8_
 
 - [x] 8. Hallway map and door transitions

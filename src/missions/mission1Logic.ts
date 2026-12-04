@@ -1,19 +1,14 @@
 import { OIL_TARGET } from '../state/gameState';
+import { hintFor, mission1 } from './missionData';
 
-// Mission text. Task 7 moves these into mission1.json.
+// Mission text comes from mission1.json.
 export const MISSION1_TEXT = {
-  title: 'Memory jars',
-  scroll: 'The lantern needs 3 oil.',
-  tooLittle: 'The lantern looks weak. Is there enough oil?',
-  tooMuch: 'Too much! The oil is spilling.',
-  reveal: {
-    label: 'ITS REAL NAME',
-    title: 'A variable.',
-    line: 'A variable is a labeled jar that holds a value.',
-    button: 'Back to the hallway',
-  },
+  title: mission1.everydayName,
+  scroll: mission1.scroll,
+  tooLittle: hintFor(mission1, 'too-little'),
+  tooMuch: hintFor(mission1, 'too-much'),
+  reveal: mission1.reveal,
 } as const;
-
 /** How long the oil must stay at 3 before the reveal card shows. */
 export const REVEAL_DELAY_MS = 1500;
 
