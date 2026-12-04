@@ -8,7 +8,16 @@ import { SoundProvider } from './audio/SoundContext';
 import { GameProvider, useGame } from './state/GameContext';
 
 function SceneRouter() {
-  const { state } = useGame();
+  const { state, dispatch } = useGame();
+
+  // The hidden door editor (?edit=doors) opens straight on the hallway.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('edit') === 'doors') {
+      dispatch({ type: 'goto', scene: 'hallway' });
+    }
+    // Only on first load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Calm mode turns off flicker, sway and shake everywhere through one attribute.
   useEffect(() => {
