@@ -135,7 +135,9 @@ Deadline: Dec 4, 2026, 2:00 p.m. PT (Kiroween 2026, Costume Contest).
 ### R12. Ember the moth, hints and sound
 1. EMBER SHALL appear in every scene using the `ember-idle` image with a hover and wing-flutter animation done in code (no separate flying image), fly to the area of interest, and show hints of at most 15 words in the parchment ribbon.
 2. THE game SHALL play optional soft sounds and SHALL respect browser muted-autoplay rules (start sound only after a user gesture).
-3. WHILE calm mode is on, THE game SHALL use soft sounds only.
+3. WHILE calm mode is on, THE game SHALL play only soft wind and a gentle drone, with no scares.
+4. THE sound SHALL be made in code with the Web Audio API (no audio files), start after the first click, have a mute button, and go through a limiter.
+5. THE scariness of the sound SHALL follow the Darkness meter: scariest at 100%, calmer and warmer with each mission completed, and on success the scary sounds SHALL fade into a warm chime.
 
 ### R13. Art loading
 1. THE loader SHALL find each image in `/public/art/` by base name and accept `.png` or `.jpg`.

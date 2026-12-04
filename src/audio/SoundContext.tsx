@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { darknessOf } from '../state/gameState';
 import { useGame } from '../state/GameContext';
 import { ambience } from './ambience';
 import { loadMuted, saveMuted } from './mutedStorage';
+import { fearFor } from './soundMath';
 import './sound.css';
 
 interface SoundApi {
@@ -49,6 +51,13 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     ambience.setCalm(state.calmMode);
   }, [state.calmMode]);
+
+  // The story rule: the house is as scary as the Darkness meter is high.
+  // Every mission completed makes it calmer and warmer.
+  const fear = fearFor(darknessOf(state), state.scene);
+  useEffect(() => {
+    ambience.setFear(fear);
+  }, [fear]);
 
   const toggleMute = useCallback(() => setMuted((m) => !m), []);
   const chime = useCallback(() => ambience.chime(), []);
