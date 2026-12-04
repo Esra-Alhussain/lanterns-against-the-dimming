@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import { useSound } from '../audio/SoundContext';
 import { ArtImage } from './ArtImage';
 
 interface EmberProps {
@@ -11,6 +13,18 @@ interface EmberProps {
  * Calm mode and reduced motion switch the animation off (see ui.css).
  */
 export function Ember({ x = 10, y = 80 }: EmberProps) {
+  const { flutter } = useSound();
+  const first = useRef(true);
+
+  // Soft wing sounds each time Ember flies somewhere new.
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    flutter();
+  }, [x, y, flutter]);
+
   return (
     <div className="ember" aria-hidden="true" style={{ left: `${x}%`, top: `${y}%` }}>
       <div className="ember__hover">

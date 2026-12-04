@@ -9,6 +9,14 @@ interface SoundApi {
   toggleMute: () => void;
   /** The warm chime for success. */
   chime: () => void;
+  /** Soft moth wings, when Ember moves. */
+  flutter: () => void;
+  /** A page turning, when the Spellbook changes. */
+  pageFlip: () => void;
+  /** A faint heartbeat while the lantern light is near a locked door. */
+  setNearLockedDoor: (near: boolean) => void;
+  /** Chain clinks while chains are shaking. */
+  setChainsShaking: (shaking: boolean) => void;
 }
 
 const SoundContext = createContext<SoundApi | null>(null);
@@ -21,11 +29,15 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   const { state } = useGame();
   const [muted, setMuted] = useState(() => loadMuted());
 
-  // Browsers only allow sound after a gesture, so the first one starts it.
+  // Browsers only allow sound after a gesture, so the first one starts it, right away.
+  // Some browsers only count certain gestures, so every kind tries until the sound is running.
   useEffect(() => {
-    const start = () => ambience.start();
-    const events = ['pointerdown', 'keydown', 'touchstart'] as const;
-    events.forEach((name) => window.addEventListener(name, start, { once: true }));
+    const events = ['pointerdown', 'pointerup', 'click', 'keydown', 'touchend'] as const;
+    const start = () => {
+      ambience.start();
+      if (ambience.running) events.forEach((name) => window.removeEventListener(name, start));
+    };
+    events.forEach((name) => window.addEventListener(name, start));
     return () => events.forEach((name) => window.removeEventListener(name, start));
   }, []);
 
@@ -40,7 +52,14 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
   const toggleMute = useCallback(() => setMuted((m) => !m), []);
   const chime = useCallback(() => ambience.chime(), []);
-  const api = useMemo(() => ({ muted, toggleMute, chime }), [muted, toggleMute, chime]);
+  const flutter = useCallback(() => ambience.flutter(), []);
+  const pageFlip = useCallback(() => ambience.pageFlip(), []);
+  const setNearLockedDoor = useCallback((near: boolean) => ambience.setNearLockedDoor(near), []);
+  const setChainsShaking = useCallback((shaking: boolean) => ambience.setChainsShaking(shaking), []);
+  const api = useMemo(
+    () => ({ muted, toggleMute, chime, flutter, pageFlip, setNearLockedDoor, setChainsShaking }),
+    [muted, toggleMute, chime, flutter, pageFlip, setNearLockedDoor, setChainsShaking],
+  );
 
   return (
     <SoundContext.Provider value={api}>

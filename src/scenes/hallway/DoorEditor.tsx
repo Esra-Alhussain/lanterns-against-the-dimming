@@ -2,7 +2,6 @@ import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { doorsToText, movePoint, type Door, type Point } from '../hallwayDoors';
 
 const CORNER_NAMES = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
-const SHORT_NAMES = ['TL', 'TR', 'BR', 'BL'];
 
 interface DoorEditorProps {
   doors: Door[];
@@ -72,7 +71,8 @@ export function DoorEditor({ doors, onChange }: DoorEditorProps) {
             <button
               key={i}
               type="button"
-              className="editor-handle"
+              className={`editor-handle editor-handle--c${i}`}
+              title={`Door ${door.number}: ${CORNER_NAMES[i]}`}
               style={{ left: `${corner[0]}%`, top: `${corner[1]}%` }}
               aria-label={`Door ${door.number}, ${CORNER_NAMES[i]} corner`}
               onPointerDown={(e) => down(e, door.number, i)}
@@ -81,7 +81,6 @@ export function DoorEditor({ doors, onChange }: DoorEditorProps) {
               onPointerCancel={up}
               onKeyDown={(e) => key(e, door.number, i, corner)}
             >
-              <span>{SHORT_NAMES[i]}</span>
             </button>
           ))}
           <button
@@ -108,9 +107,17 @@ interface EditorPanelProps {
   onReset: () => void;
 }
 
-/** Instructions, the "Copy positions" button and the text that gets copied. */
+const PANEL_START = { x: 12, y: 64 };
+
+/**
+ * A small panel with the "Copy positions" button. Drag its title bar to move it out of the way,
+ * or press Hide to shrink it to one button.
+ */
 export function EditorPanel({ doors, onReset }: EditorPanelProps) {
   const [copied, setCopied] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [pos, setPos] = useState(PANEL_START);
+  const grab = useRef<{ dx: number; dy: number } | null>(null);
   const text = doorsToText(doors);
 
   const copy = async () => {
@@ -124,24 +131,62 @@ export function EditorPanel({ doors, onReset }: EditorPanelProps) {
     window.setTimeout(() => setCopied(false), 2500);
   };
 
+  const startDrag = (e: PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    grab.current = { dx: e.clientX - pos.x, dy: e.clientY - pos.y };
+  };
+  const drag = (e: PointerEvent<HTMLDivElement>) => {
+    if (!grab.current) return;
+    const x = Math.min(window.innerWidth - 60, Math.max(0, e.clientX - grab.current.dx));
+    const y = Math.min(window.innerHeight - 40, Math.max(0, e.clientY - grab.current.dy));
+    setPos({ x, y });
+  };
+  const endDrag = (e: PointerEvent<HTMLDivElement>) => {
+    grab.current = null;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+  };
+
   return (
-    <aside className="editor-panel">
-      <h2>Door editor</h2>
-      <p>
-        Drag the round handles onto the four corners of each painted door: top-left (TL), top-right (TR), bottom-right
-        (BR), bottom-left (BL). Drag the gold number to where its badge should sit. Arrow keys nudge the handle that
-        has focus (Shift = bigger steps).
-      </p>
-      <div className="editor-panel__buttons">
-        <button type="button" onClick={copy}>
-          {copied ? 'Copied!' : 'Copy positions'}
-        </button>
-        <button type="button" onClick={onReset}>
-          Reset
+    <aside className="editor-panel" data-hidden={hidden} style={{ left: pos.x, top: pos.y }}>
+      <div
+        className="editor-panel__bar"
+        onPointerDown={startDrag}
+        onPointerMove={drag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+      >
+        <span>Door editor (drag me)</span>
+        <button
+          type="button"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={() => setHidden((h) => !h)}
+          aria-expanded={!hidden}
+        >
+          {hidden ? 'Show' : 'Hide'}
         </button>
       </div>
-      <textarea readOnly value={text} rows={6} aria-label="Door positions" onFocus={(e) => e.currentTarget.select()} />
-      <p className="editor-panel__note">Your changes are kept in this browser. Paste the copied text to me when you are done.</p>
+      {!hidden && (
+        <div className="editor-panel__body">
+          <div className="editor-panel__buttons">
+            <button type="button" onClick={copy}>
+              {copied ? 'Copied!' : 'Copy positions'}
+            </button>
+            <button type="button" onClick={onReset}>
+              Reset
+            </button>
+          </div>
+          <details>
+            <summary>How to use</summary>
+            <p>
+              Drag each small dot onto a corner of its painted door. Colours: red = top-left, orange = top-right,
+              green = bottom-right, blue = bottom-left. Drag the gold number to where the badge should sit. Arrow
+              keys nudge the dot that has focus (Shift = bigger steps). Then press Copy positions and paste the text
+              to me.
+            </p>
+          </details>
+          <textarea readOnly value={text} rows={4} aria-label="Door positions" onFocus={(e) => e.currentTarget.select()} />
+        </div>
+      )}
     </aside>
   );
 }

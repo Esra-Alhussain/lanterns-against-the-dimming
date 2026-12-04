@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSound } from '../audio/SoundContext';
 import { DarknessMeter } from '../components/DarknessMeter';
 import { Ember } from '../components/Ember';
 import { HintRibbon } from '../components/HintRibbon';
@@ -8,6 +9,7 @@ import { useGame } from '../state/GameContext';
 import { DoorHotspot } from './hallway/DoorHotspot';
 import { DoorAura, DoorBadge, DoorLabel, DoorSeep } from './hallway/DoorOverlay';
 import { DoorEditor, EditorPanel } from './hallway/DoorEditor';
+import { CandleGlows, EyeGlints, FarShadows } from './hallway/HallwayLife';
 import { clearEditedDoors, loadEditedDoors, saveEditedDoors } from './hallway/doorEditorStorage';
 import { DOORS, DOOR_COUNT, LOCKED_MESSAGE, type Door } from './hallwayDoors';
 import './hallway.css';
@@ -25,6 +27,8 @@ export function Hallway() {
   const [active, setActive] = useState<Door | null>(null);
   const [doors, setDoors] = useState<Door[]>(() => (EDITING ? loadEditedDoors() : DOORS));
   const timers = useRef<number[]>([]);
+  const { setNearLockedDoor, setChainsShaking } = useSound();
+  const litLocked = useRef(new Set<number>());
 
   useEffect(() => {
     const pending = timers.current;
@@ -37,6 +41,27 @@ export function Hallway() {
     const id = window.setTimeout(() => setMessage(null), 3500);
     return () => window.clearTimeout(id);
   }, [message]);
+
+  // Near a locked door the sound gets a faint heartbeat, and the chains clink as they shake.
+  const onLightChange = useCallback(
+    (door: Door, lit: boolean) => {
+      if (lit) litLocked.current.add(door.number);
+      else litLocked.current.delete(door.number);
+      const near = litLocked.current.size > 0;
+      setNearLockedDoor(near);
+      setChainsShaking(near);
+    },
+    [setNearLockedDoor, setChainsShaking],
+  );
+
+  useEffect(() => {
+    const lit = litLocked.current;
+    return () => {
+      lit.clear();
+      setNearLockedDoor(false);
+      setChainsShaking(false);
+    };
+  }, [setNearLockedDoor, setChainsShaking]);
 
   const changeDoors = (next: Door[]) => {
     setDoors(next);
@@ -74,24 +99,36 @@ export function Hallway() {
     >
       <SceneFrame
         background="room-hallway"
+        dark={!EDITING}
+        ambient={!EDITING}
+        hand={!EDITING}
         stageOverlay={
           <>
-            {unlockedDoors.map((door) => (
-              <DoorAura key={door.number} door={door} />
-            ))}
-            {doors.map((door) => (
-              <DoorBadge key={door.number} door={door} />
-            ))}
+            {!EDITING && (
+              <>
+                <CandleGlows />
+                <EyeGlints />
+                <FarShadows />
+                {unlockedDoors.map((door) => (
+                  <DoorAura key={door.number} door={door} />
+                ))}
+                {doors.map((door) => (
+                  <DoorBadge key={door.number} door={door} />
+                ))}
+              </>
+            )}
             {active && !EDITING && <DoorLabel door={active} />}
             {EDITING && <DoorEditor doors={doors} onChange={changeDoors} />}
           </>
         }
         corner={
           <>
-            <DarknessMeter percent={darknessOf(state)} />
-            <p className="missions-done">
-              Missions done {missionsDone(state)} / {DOOR_COUNT}
-            </p>
+            {!EDITING && <DarknessMeter percent={darknessOf(state)} />}
+            {!EDITING && (
+              <p className="missions-done">
+                Missions done {missionsDone(state)} / {DOOR_COUNT}
+              </p>
+            )}
             {EDITING ? (
               <EditorPanel
                 doors={doors}
@@ -111,7 +148,8 @@ export function Hallway() {
           </>
         }
       >
-        {lockedDoors.map((door) => (
+        {!EDITING &&
+          lockedDoors.map((door) => (
           <DoorSeep key={`seep-${door.number}`} door={door} />
         ))}
         {doors.map((door) => (
@@ -121,6 +159,7 @@ export function Hallway() {
             unlocked={Boolean(door.scene) && isDoorUnlocked(state, door.number)}
             onOpen={open}
             onActive={setActive}
+            onLightChange={EDITING ? undefined : onLightChange}
           />
         ))}
       </SceneFrame>

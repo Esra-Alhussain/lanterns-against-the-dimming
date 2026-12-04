@@ -1,4 +1,5 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
+import { useSound } from '../audio/SoundContext';
 import type { CodeLine } from '../spellbook/generate';
 import { ArtImage } from './ArtImage';
 import './Spellbook.css';
@@ -32,6 +33,17 @@ const STATUS_LABEL: Record<CodeLine['status'], string> = {
  * The lines come from the pure functions in `src/spellbook/generate.ts`.
  */
 export function Spellbook({ lines, captions, fit = false }: SpellbookProps) {
+  const { pageFlip } = useSound();
+  const shown = lines.map((line) => `${line.status}:${line.text}`).join('\n');
+  const previous = useRef(shown);
+
+  // A page turns each time the code changes.
+  useEffect(() => {
+    if (previous.current !== shown) {
+      previous.current = shown;
+      pageFlip();
+    }
+  }, [shown, pageFlip]);
   const longest = Math.max(1, ...lines.map((line) => line.text.length));
   const style = fit ? ({ '--chars': longest } as CSSProperties) : undefined;
 

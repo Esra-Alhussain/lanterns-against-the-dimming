@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   CHIME_NOTES,
+  GUST_GAP,
   accentGain,
   between,
+  clinksAllowed,
   creakGap,
   masterGain,
+  slamGap,
   toneCutoff,
   whisperGap,
 } from './soundMath';
@@ -15,7 +18,7 @@ describe('masterGain', () => {
     expect(masterGain(true, true)).toBe(0);
   });
 
-  it('is much quieter in calm mode', () => {
+  it('is much quieter in calm mode, and never full volume', () => {
     expect(masterGain(false, true)).toBeLessThan(masterGain(false, false) / 2);
     expect(masterGain(false, false)).toBeLessThan(1);
   });
@@ -26,10 +29,29 @@ describe('calm mode is softer and calmer', () => {
     expect(toneCutoff(true)).toBeLessThan(toneCutoff(false));
   });
 
-  it('has fewer creaks and whispers, and quieter ones', () => {
+  it('has fewer creaks, slams and whispers, and quieter ones', () => {
     expect(creakGap(true)[0]).toBeGreaterThan(creakGap(false)[0]);
+    expect(slamGap(true)[0]).toBeGreaterThan(slamGap(false)[0]);
     expect(whisperGap(true)[0]).toBeGreaterThan(whisperGap(false)[0]);
     expect(accentGain(true)).toBeLessThan(accentGain(false));
+  });
+
+  it('has no chain clinks, because the chains do not shake', () => {
+    expect(clinksAllowed(true)).toBe(false);
+    expect(clinksAllowed(false)).toBe(true);
+  });
+});
+
+describe('how often things happen', () => {
+  it('has creaks more often than slams', () => {
+    expect(creakGap(false)[1]).toBeLessThanOrEqual(slamGap(false)[0]);
+  });
+
+  it('keeps every range in the right order', () => {
+    for (const [min, max] of [creakGap(false), creakGap(true), slamGap(false), slamGap(true), whisperGap(false), whisperGap(true), GUST_GAP]) {
+      expect(min).toBeGreaterThan(0);
+      expect(max).toBeGreaterThan(min);
+    }
   });
 });
 

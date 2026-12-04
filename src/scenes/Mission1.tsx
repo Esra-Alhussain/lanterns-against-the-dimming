@@ -12,6 +12,7 @@ import { RevealCard } from '../components/RevealCard';
 import { SceneFrame } from '../components/SceneFrame';
 import { SmokePuff } from '../components/SmokePuff';
 import { SpellbookDock } from '../components/SpellbookDock';
+import { CandleGlows, type Candle } from './hallway/HallwayLife';
 import {
   MISSION1_TEXT,
   REVEAL_DELAY_MS,
@@ -21,6 +22,13 @@ import {
 import { mission1Code } from '../spellbook/generate';
 import { OIL_MAX, OIL_MIN, OIL_TARGET, darknessOf } from '../state/gameState';
 import { useGame } from '../state/GameContext';
+
+// The candles on the shelves light up with the room.
+const SHELF_CANDLES: Candle[] = [
+  { x: 14.2, y: 14.5, size: 5, delay: 0 },
+  { x: 14.1, y: 37.3, size: 5, delay: 0.4 },
+  { x: 17.1, y: 40.3, size: 4.5, delay: 0.9 },
+];
 
 // Where things stand on the bench, as a percent of the scene.
 const JAR = { x: 22, y: 66, width: 12, height: 26 };
@@ -87,6 +95,7 @@ export function Mission1() {
         />
         {puffs > 0 && <SmokePuff key={puffs} x={JAR.x} y={JAR.y - 14} />}
         {phase === 'exact' && <Bloom x={LANTERN.x} y={LANTERN.y} />}
+        {(phase === 'exact' || revealed) && <CandleGlows candles={SHELF_CANDLES} />}
         </>
       }
       corner={

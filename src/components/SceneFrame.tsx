@@ -33,6 +33,8 @@ interface SceneFrameProps {
   hand?: boolean;
   /** How much fog drifts along the floor, from 0 (none) to 1 (full). */
   fog?: number;
+  /** Set to false to switch off fog, smoke, dust and the flicker (the door editor does this). */
+  ambient?: boolean;
 }
 
 interface Pos {
@@ -60,6 +62,7 @@ export function SceneFrame({
   dark = true,
   hand = true,
   fog = 1,
+  ambient = true,
 }: SceneFrameProps) {
   const { state } = useGame();
   const calm = state.calmMode;
@@ -237,14 +240,15 @@ export function SceneFrame({
               />
             </div>
           )}
-          <AmbientFog amount={fog} />
+          {ambient && <AmbientFog amount={fog} />}
         </div>
-        <SmokeWisps amount={fog} />
+        {ambient && <SmokeWisps amount={fog} />}
         <div className="stage stage--content">{children}</div>
         {dark && <div className="scene-frame__dark" data-lit={lit} aria-hidden="true" />}
-        <DustInLight />
+        {ambient && <DustInLight />}
         <div className="stage stage--overlay">{stageOverlay}</div>
         {hand && <Hand />}
+        {ambient && <div className="scene-flicker" aria-hidden="true" />}
         {corner}
       </div>
     </SceneFrameContext.Provider>

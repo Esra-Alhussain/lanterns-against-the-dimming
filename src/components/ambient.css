@@ -15,47 +15,46 @@
   width: 200%;
   background-repeat: repeat-x;
   background-size: 50% 100%;
-  animation: fog-drift 90s linear infinite;
+  animation: fog-drift 40s linear infinite;
 }
 
-/* Each layer is a row of soft purple clouds. Two copies side by side make the drift seamless. */
+/* Each layer is a row of thick purple clouds. Two copies side by side make the drift seamless. */
 .fog__layer--far {
-  bottom: 18%;
-  height: 26%;
-  opacity: 0.35;
-  filter: blur(6px);
+  bottom: 16%;
+  height: 34%;
+  opacity: 0.55;
+  filter: blur(7px);
   background-image:
-    radial-gradient(ellipse 22% 42% at 12% 58%, rgba(139, 107, 217, 0.55), transparent 72%),
-    radial-gradient(ellipse 26% 36% at 47% 66%, rgba(110, 80, 190, 0.5), transparent 72%),
-    radial-gradient(ellipse 20% 40% at 82% 55%, rgba(139, 107, 217, 0.5), transparent 72%);
-  animation-duration: 140s;
+    radial-gradient(ellipse 22% 46% at 12% 58%, rgba(150, 118, 230, 0.7), transparent 72%),
+    radial-gradient(ellipse 26% 40% at 47% 66%, rgba(120, 88, 205, 0.65), transparent 72%),
+    radial-gradient(ellipse 20% 44% at 82% 55%, rgba(150, 118, 230, 0.65), transparent 72%);
+  animation-duration: 62s;
 }
 
 .fog__layer--mid {
-  bottom: 5%;
-  height: 30%;
-  opacity: 0.45;
-  filter: blur(4px);
+  bottom: 2%;
+  height: 40%;
+  opacity: 0.7;
+  filter: blur(5px);
   background-image:
-    radial-gradient(ellipse 26% 46% at 20% 62%, rgba(139, 107, 217, 0.6), transparent 72%),
-    radial-gradient(ellipse 22% 40% at 58% 56%, rgba(100, 70, 180, 0.55), transparent 72%),
-    radial-gradient(ellipse 24% 44% at 90% 64%, rgba(139, 107, 217, 0.5), transparent 72%);
-  animation-duration: 95s;
+    radial-gradient(ellipse 26% 50% at 20% 62%, rgba(150, 118, 230, 0.75), transparent 72%),
+    radial-gradient(ellipse 22% 44% at 58% 56%, rgba(112, 80, 195, 0.7), transparent 72%),
+    radial-gradient(ellipse 24% 48% at 90% 64%, rgba(150, 118, 230, 0.7), transparent 72%);
+  animation-duration: 42s;
   animation-direction: reverse;
 }
 
 .fog__layer--near {
-  bottom: -6%;
-  height: 28%;
-  opacity: 0.5;
-  filter: blur(3px);
+  bottom: -8%;
+  height: 38%;
+  opacity: 0.8;
+  filter: blur(4px);
   background-image:
-    radial-gradient(ellipse 30% 48% at 10% 70%, rgba(139, 107, 217, 0.6), transparent 74%),
-    radial-gradient(ellipse 24% 42% at 52% 74%, rgba(120, 90, 200, 0.55), transparent 74%),
-    radial-gradient(ellipse 28% 46% at 86% 68%, rgba(139, 107, 217, 0.55), transparent 74%);
-  animation-duration: 65s;
+    radial-gradient(ellipse 30% 52% at 10% 70%, rgba(150, 118, 230, 0.8), transparent 74%),
+    radial-gradient(ellipse 24% 46% at 52% 74%, rgba(130, 98, 212, 0.75), transparent 74%),
+    radial-gradient(ellipse 28% 50% at 86% 68%, rgba(150, 118, 230, 0.75), transparent 74%);
+  animation-duration: 26s;
 }
-
 @keyframes fog-drift {
   from {
     transform: translateX(0);
@@ -120,13 +119,13 @@
   position: absolute;
   margin: -10vmin 0 0 -10vmin;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 107, 217, 0.5), rgba(110, 80, 190, 0.18) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(150, 118, 230, 0.7), rgba(110, 80, 190, 0.28) 45%, transparent 70%);
   filter: blur(8px);
-  opacity: 0.7;
+  opacity: 0.8;
   /* Each wisp leans toward the lantern: a share of the way from where it starts to the light. */
   transform: translate(
-    calc((var(--light-x) - var(--frame-w) * var(--ax)) * 0.16),
-    calc((var(--light-y) - var(--frame-h) * var(--ay)) * 0.16)
+    calc((var(--light-x) - var(--frame-w) * var(--ax)) * 0.24),
+    calc((var(--light-y) - var(--frame-h) * var(--ay)) * 0.24)
   );
   animation: wisp-breathe 9s ease-in-out infinite;
 }
@@ -215,5 +214,67 @@
   }
   .seep span {
     opacity: 0.4;
+  }
+}
+
+/* ---------- The whole scene flickers now and then, like a failing flame ---------- */
+
+.scene-flicker {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  animation: scene-flicker 13s linear infinite;
+}
+
+/* Quiet for most of the time, then two or three quick dips. */
+@keyframes scene-flicker {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  62.6% {
+    opacity: 0.2;
+  }
+  63.4% {
+    opacity: 0;
+  }
+  64.2% {
+    opacity: 0.12;
+  }
+  65% {
+    opacity: 0;
+  }
+  90% {
+    opacity: 0;
+  }
+  90.5% {
+    opacity: 0.16;
+  }
+  91.3% {
+    opacity: 0.03;
+  }
+  92% {
+    opacity: 0.22;
+  }
+  93% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+[data-motion='off'] .scene-flicker {
+  animation: none;
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-flicker {
+    animation: none;
+    display: none;
   }
 }
