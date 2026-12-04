@@ -20,7 +20,7 @@ At the end, you see the real code of a tiny Android app, **Lantern Maker**, made
 
 ## How to play
 
-1. **Watch the intro.** Click, tap, or press Enter to move on. Skip skips it.
+1. **Enter the house.** A dark door asks for one click, so the sound can start. Then watch the intro: a low voice reads each line. Click, tap, or press Enter to move on. Skip skips it.
 2. **Light the first lantern.** On the title card you can also turn on **Calm mode**.
 3. **Explore the hallway.** Move the mouse (or your finger) to carry your lantern. Doors you can open glow amber. Doors that are not ready say "This door waits for more light."
 4. **Mission 1: Memory jars.** The lantern needs 3 oil. Use the brass **+** and **−** buttons by the jar. Watch the Spellbook change as you pour.
@@ -44,7 +44,7 @@ Calm mode removes flashing and shaking, makes the light wider and steady, and ke
 
 ### Sound
 
-All sound is made in code with the Web Audio API. There are no audio files. It starts after your first click. It is scariest when the Darkness meter is at 100%. Every mission you finish makes the house calmer and warmer, and on success the scary sounds fade into a warm chime. A limiter keeps everything from getting too loud. The speaker button mutes it.
+All sound is made in code with the Web Audio API, and starts after your first click. The only audio files are the four lines of narration in the intro (public/audio), made in a low, eerie voice by scripts/make-narration.mjs. It is scariest when the Darkness meter is at 100%. Every mission you finish makes the house calmer and warmer, and on success the scary sounds fade into a warm chime. A limiter keeps everything from getting too loud. The speaker button mutes it.
 
 ## How it was built with Kiro
 

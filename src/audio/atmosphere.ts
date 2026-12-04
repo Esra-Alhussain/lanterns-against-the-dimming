@@ -25,6 +25,9 @@ export class Atmosphere {
   private readonly warm: Level;
   private readonly wind: Level;
   private readonly whistle: Level;
+  /** The hollow wind of the intro: wind blowing across an empty bottle. */
+  private readonly hollow: Level;
+  private hollowTarget = 0;
   private readonly gust: { gain: GainNode; filter: BiquadFilterNode };
   private readonly whistleFilter: BiquadFilterNode;
   private clockTimer = 0;
@@ -46,12 +49,14 @@ export class Atmosphere {
     this.warm = level();
     this.wind = level();
     this.whistle = level();
+    this.hollow = level();
 
     this.buildSub(ctx);
     this.buildCluster(ctx);
     this.buildDrone(ctx);
     this.buildWarm(ctx);
     this.buildWind(ctx);
+    this.buildHollow(ctx);
     this.whistleFilter = this.buildWhistle(ctx);
     this.gust = this.buildGust(ctx);
     this.update();
@@ -75,7 +80,14 @@ export class Atmosphere {
     to(this.warm, levels.warm * 0.28, 2.5);
     to(this.wind, levels.wind * 0.55, 1.5);
     to(this.whistle, levels.whistle * 0.45, 1.5);
+    to(this.hollow, this.hollowTarget * 0.7, 1.2);
     this.clockLevel = levels.clock;
+  }
+
+  /** Turns the hollow wind of the intro up or down (0 = off). */
+  setHollow(level: number): void {
+    this.hollowTarget = level;
+    this.update();
   }
 
   /** The wind rises and falls in a gust. */
@@ -240,6 +252,41 @@ export class Atmosphere {
     source.connect(filter).connect(this.wind.gain);
     source.start();
     drift.start();
+  }
+
+  /** A low, hollow whoosh: noise through two narrow low bands, like wind over the mouth of a bottle. */
+  private buildHollow(ctx: AudioContext): void {
+    const source = this.core.noiseSource(true);
+    const boost = ctx.createGain();
+    boost.gain.value = 5;
+    source.connect(boost);
+    const swell = ctx.createGain();
+    swell.gain.value = 0.6;
+    const swellLfo = ctx.createOscillator();
+    swellLfo.frequency.value = 0.08;
+    const swellDepth = ctx.createGain();
+    swellDepth.gain.value = 0.4;
+    swellLfo.connect(swellDepth).connect(swell.gain);
+    for (const [freq, q] of [
+      [170, 12],
+      [340, 10],
+    ] as const) {
+      const band = ctx.createBiquadFilter();
+      band.type = 'bandpass';
+      band.frequency.value = freq;
+      band.Q.value = q;
+      // The note drifts a little, so it feels like moving air.
+      const drift = ctx.createOscillator();
+      drift.frequency.value = 0.043 + freq / 20000;
+      const driftDepth = ctx.createGain();
+      driftDepth.gain.value = freq * 0.12;
+      drift.connect(driftDepth).connect(band.frequency);
+      boost.connect(band).connect(swell);
+      drift.start();
+    }
+    swell.connect(this.hollow.gain);
+    source.start(0, 2.1);
+    swellLfo.start();
   }
 
   /** The howl: noise through a very resonant filter, so it sings like wind in a crack. */

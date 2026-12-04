@@ -13,7 +13,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2,mp3,ogg}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2,mp3,ogg,wav}'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         // Art is loaded by base name (no hash in the file name), so it is not precached.
         // It is fetched network-first and cached for offline use, so updated art always shows.

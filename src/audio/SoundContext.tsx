@@ -15,6 +15,16 @@ interface SoundApi {
   flutter: () => void;
   /** A page turning, when the Spellbook changes. */
   pageFlip: () => void;
+  /** Starts the sound at once (call it from a click or key press). */
+  start: () => void;
+  /** The intro begins, with layered hollow wind, creaks, bells and mist sounds. */
+  introStart: () => void;
+  /** A slide of the intro appears. */
+  introSlide: (index: number) => void;
+  /** The intro is over. */
+  introStop: () => void;
+  /** The narrator speaks (true) or stops (false): the house is turned down while it speaks. */
+  setNarrating: (on: boolean) => void;
   /** A faint heartbeat while the lantern light is near a locked door. */
   setNearLockedDoor: (near: boolean) => void;
   /** Chain clinks while chains are shaking. */
@@ -61,13 +71,31 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
   const toggleMute = useCallback(() => setMuted((m) => !m), []);
   const chime = useCallback(() => ambience.chime(), []);
+  const start = useCallback(() => ambience.start(), []);
+  const introStart = useCallback(() => ambience.startIntro(), []);
+  const introSlide = useCallback((index: number) => ambience.introSlide(index), []);
+  const introStop = useCallback(() => ambience.stopIntro(), []);
+  const setNarrating = useCallback((on: boolean) => ambience.setNarrating(on), []);
   const flutter = useCallback(() => ambience.flutter(), []);
   const pageFlip = useCallback(() => ambience.pageFlip(), []);
   const setNearLockedDoor = useCallback((near: boolean) => ambience.setNearLockedDoor(near), []);
   const setChainsShaking = useCallback((shaking: boolean) => ambience.setChainsShaking(shaking), []);
   const api = useMemo(
-    () => ({ muted, toggleMute, chime, flutter, pageFlip, setNearLockedDoor, setChainsShaking }),
-    [muted, toggleMute, chime, flutter, pageFlip, setNearLockedDoor, setChainsShaking],
+    () => ({
+      muted,
+      toggleMute,
+      chime,
+      flutter,
+      pageFlip,
+      setNearLockedDoor,
+      setChainsShaking,
+      start,
+      introStart,
+      introSlide,
+      introStop,
+      setNarrating,
+    }),
+    [muted, toggleMute, chime, flutter, pageFlip, setNearLockedDoor, setChainsShaking, start, introStart, introSlide, introStop, setNarrating],
   );
 
   return (

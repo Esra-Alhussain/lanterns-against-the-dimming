@@ -8,5 +8,6 @@ fileMatchPattern: "src/**/*.{tsx,css}"
   lantern-deep #E8892B, dimming #3C2A6B, smoke accent #8B6BD9, parchment #EFE7D4,
   ink #2A2116, text #EEF0F7, text-dim #9AA3BD.
 - Fonts: Fraunces (headings), Nunito (body), JetBrains Mono (code).
+- Intro words: IM Fell English SC (haunted storybook, with an amber or ghostly glow). Title: Cinzel Decorative.
 - No text baked into images; all words and numbers are rendered in code.
 - Must work at 390px wide. Respect prefers-reduced-motion. Calm mode: no flashing or shaking.

@@ -15,4 +15,7 @@
   --font-heading: 'Fraunces', Georgia, serif;
   --font-body: 'Nunito', system-ui, sans-serif;
   --font-code: 'JetBrains Mono', ui-monospace, monospace;
+  /* Spooky storybook fonts: the intro words and the title. */
+  --font-spooky: 'IM Fell English SC', 'Fraunces', Georgia, serif;
+  --font-gothic: 'Cinzel Decorative', 'Fraunces', Georgia, serif;
 }

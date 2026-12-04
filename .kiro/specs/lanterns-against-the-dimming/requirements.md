@@ -119,6 +119,10 @@ Deadline: Dec 4, 2026, 2:00 p.m. PT (Kiroween 2026, Costume Contest).
    3. "Only one light was left: the old lantern workshop."
    4. "Lanterns can push it back. But first, you must learn how they are made."
 2. THE intro SHALL have a Skip button, and tapping SHALL advance to the next image.
+   - Before the first picture, a dark door with an "Enter the house" button SHALL ask for one click, because browsers only allow sound after a click. That click starts the sound and the narration.
+   - THE captions SHALL use the IM Fell English SC font with a warm amber glow (a cold ghostly glow when the Dimming is near), and the title SHALL use Cinzel Decorative.
+   - THE intro SHALL layer sounds: a low hollow wind, creaking timbers, faint distant bells, and a soft rumble with whispers when the purple mist appears. IN Calm mode it SHALL have only soft hollow wind, very soft bells and a faint rumble.
+   - A low, eerie voice SHALL read each caption (pre-made files in public/audio, with the browser's speech as a fallback). It SHALL stay silent when sound is muted and be softer in Calm mode. Each picture SHALL stay until its narration is done.
 3. AFTER the fourth image, THE game SHALL show a title card "Haunted Code: The Dimming", a "Light the first lantern" button, and a Calm mode toggle with the note "no flashing, soft sounds".
 
 ### R11. Ending

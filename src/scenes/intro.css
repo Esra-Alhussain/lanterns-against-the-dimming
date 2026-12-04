@@ -170,18 +170,34 @@
   width: min(52rem, calc(100% - 3rem));
   margin: 0;
   text-align: center;
-  font-family: var(--font-heading);
-  font-size: clamp(1.4rem, 3.2vw, 2.6rem);
-  font-weight: 600;
-  line-height: 1.3;
-  color: #fff6e0;
+  /* A haunted storybook: old-style small capitals. */
+  font-family: var(--font-spooky);
+  font-size: clamp(1.5rem, 3.6vw, 2.9rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.32;
+  color: #fff3d6;
+  /* The dark layer keeps it easy to read. The glow makes it eerie. */
   text-shadow:
-    0 2px 14px rgba(0, 0, 0, 0.95),
-    0 0 30px rgba(0, 0, 0, 0.8);
+    0 0 6px rgba(255, 200, 120, 0.55),
+    0 0 22px rgba(255, 150, 50, 0.45),
+    0 0 46px rgba(255, 120, 30, 0.25),
+    0 3px 14px rgba(0, 0, 0, 0.98),
+    0 0 34px rgba(0, 0, 0, 0.85);
   pointer-events: none;
   animation: caption-in 1.6s ease-out 0.5s both;
 }
 
+/* When the Dimming is near, the words go cold and ghostly. */
+.intro-caption[data-mood='ghost'] {
+  color: #ece6ff;
+  text-shadow:
+    0 0 6px rgba(200, 180, 255, 0.6),
+    0 0 22px rgba(139, 107, 217, 0.65),
+    0 0 48px rgba(110, 80, 190, 0.4),
+    0 3px 14px rgba(0, 0, 0, 0.98),
+    0 0 34px rgba(0, 0, 0, 0.85);
+}
 @keyframes caption-in {
   from {
     opacity: 0;
@@ -221,7 +237,7 @@
   height: 100%;
   background: var(--lantern);
   transform-origin: left;
-  animation: dot-fill 7s linear forwards;
+  animation: dot-fill var(--slide-ms, 7s) linear forwards;
 }
 
 @keyframes dot-fill {
@@ -276,8 +292,10 @@
 }
 
 .title-card__title {
-  font-size: clamp(2.2rem, 7vw, 5rem);
-  line-height: 1.1;
+  font-family: var(--font-gothic);
+  font-weight: 700;
+  font-size: clamp(2rem, 6.2vw, 4.6rem);
+  line-height: 1.15;
   color: var(--lantern);
   text-shadow:
     0 0 24px rgba(255, 181, 71, 0.75),
@@ -431,5 +449,53 @@
   }
   .intro-dots li[data-state='now']::after {
     transform: none;
+  }
+}
+
+/* ---------- The door to click first (browsers allow sound only after a click) ---------- */
+
+.intro--gate {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #1a1230, #05070d 70%);
+  cursor: default;
+}
+
+.gate {
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  animation: title-in 1.6s ease-out both;
+}
+
+.gate__title {
+  font-family: var(--font-gothic);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 5.4vw, 4rem);
+  line-height: 1.15;
+  color: var(--lantern);
+  text-shadow:
+    0 0 24px rgba(255, 181, 71, 0.65),
+    0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+.gate__note {
+  margin: 0;
+  font-family: var(--font-spooky);
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+  letter-spacing: 0.05em;
+  color: #d9cff7;
+  text-shadow: 0 0 14px rgba(139, 107, 217, 0.7);
+}
+
+[data-motion='off'] .gate {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate {
+    animation: none;
   }
 }

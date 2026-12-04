@@ -25,6 +25,8 @@ export class SoundCore {
   fear = 1;
   /** While true, no new "now and then" sounds start (silence before a sting, and after a success). */
   hush = false;
+  /** True while the intro plays. The intro has its own sounds, so the random ones keep quiet. */
+  intro = false;
 
   constructor(readonly ctx: AudioContext) {
     this.noise = makeNoise(ctx, 4);

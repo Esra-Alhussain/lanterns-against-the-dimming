@@ -55,10 +55,22 @@ export class Accents {
     this.timers.clear();
   }
 
+  /** A wooden creak right now, whatever the mood (the intro uses it). */
+  creakNow(near = false): void {
+    if (this.stopped || !this.core.canAccent()) return;
+    this.creak({ near });
+  }
+
+  /** Whispers crossing from one side to the other, right now (the intro uses it). */
+  whisperNow(): void {
+    if (this.stopped || !this.core.canAccent()) return;
+    this.whisperAcross();
+  }
+
   /** Plays a sound of one kind now, if the house is in the right mood for it. */
   private play(kind: AccentKind): void {
     const { core } = this;
-    if (this.stopped || !core.canAccent()) return;
+    if (this.stopped || core.intro || !core.canAccent()) return;
     if (!accentAllowed(kind, core.fear, core.calm)) return;
     this.players[kind]();
   }

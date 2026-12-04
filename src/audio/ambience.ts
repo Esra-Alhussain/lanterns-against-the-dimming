@@ -1,6 +1,8 @@
 import { Accents } from './accents';
 import { Atmosphere } from './atmosphere';
 import { SoundCore } from './core';
+import { NARRATION_DUCK } from './introMath';
+import { IntroSounds } from './introSounds';
 import {
   CHAIN_CLINK_MS,
   CHIME_NOTES,
@@ -38,6 +40,10 @@ export class Ambience {
   private core: SoundCore | null = null;
   private atmosphere: Atmosphere | null = null;
   private accents: Accents | null = null;
+  private introSounds: IntroSounds | null = null;
+  /** The intro asked for its sounds before the engine existed. */
+  private introWanted = false;
+  private lastIntroSlide: number | null = null;
   private muted = false;
   private calm = false;
   private fear = 1;
@@ -75,6 +81,11 @@ export class Ambience {
     this.atmosphere = new Atmosphere(core);
     this.accents = new Accents(core);
     this.accents.start();
+    this.introSounds = new IntroSounds(core, this.atmosphere, this.accents);
+    if (this.introWanted) {
+      this.introSounds.start();
+      if (this.lastIntroSlide !== null) this.introSounds.slide(this.lastIntroSlide);
+    }
 
     // Wind gusts and howls, from the very first seconds.
     this.later(0.5, () => this.atmosphere?.gustNow());
@@ -98,6 +109,7 @@ export class Ambience {
     this.core.calm = calm;
     this.core.applyLevels();
     this.atmosphere?.update();
+    this.introSounds?.refresh();
     // Calm mode: no scares and no clinking chains.
     if (this.chainsShaking) this.setChainsShaking(true);
     if (this.nearLockedDoor) this.setNearLockedDoor(true);
@@ -243,6 +255,32 @@ export class Ambience {
     }
   }
 
+  /** The intro begins: layered hollow wind, creaks, bells, and the mist sounds. */
+  startIntro(): void {
+    this.introWanted = true;
+    this.introSounds?.start();
+  }
+
+  /** A slide of the intro appears. */
+  introSlide(index: number): void {
+    this.lastIntroSlide = index;
+    this.introSounds?.slide(index);
+  }
+
+  /** The intro is over. The normal house sound takes over. */
+  stopIntro(): void {
+    this.introWanted = false;
+    this.lastIntroSlide = null;
+    this.introSounds?.stop();
+  }
+
+  /** Turns the house down a little while the narrator speaks, so the voice can be heard. */
+  setNarrating(on: boolean): void {
+    const core = this.core;
+    if (!core) return;
+    core.duck(on ? NARRATION_DUCK : 1, on ? 0.5 : 1.2);
+  }
+
   /** Stops everything. */
   dispose(): void {
     this.timers.forEach((id) => window.clearTimeout(id));
@@ -250,6 +288,7 @@ export class Ambience {
     window.clearInterval(this.heartbeat);
     window.clearInterval(this.clinks);
     this.accents?.stop();
+    this.introSounds?.stop();
     this.atmosphere?.dispose();
     void this.core?.ctx.close();
     this.core = null;
