@@ -20,13 +20,15 @@ interface SceneFrameProps {
   corner?: ReactNode;
   /** Set to false for scenes that are fully lit (for example the ending). */
   dark?: boolean;
+  /** Set to false to hide the lantern hand. */
+  hand?: boolean;
 }
 
 /**
  * Full-screen scene: background art, objects, a dark overlay with a soft circle of light
  * that follows the pointer or finger, and the lantern hand in the bottom-right corner.
  */
-export function SceneFrame({ background, litBackground, lit = false, children, corner, dark = true }: SceneFrameProps) {
+export function SceneFrame({ background, litBackground, lit = false, children, corner, dark = true, hand = true }: SceneFrameProps) {
   const { state } = useGame();
   const calm = state.calmMode;
 
@@ -162,7 +164,7 @@ export function SceneFrame({ background, litBackground, lit = false, children, c
         <div className="scene-frame__content">{children}</div>
         {dark && <div className="scene-frame__dark" data-lit={lit} aria-hidden="true" />}
         {corner}
-        <Hand />
+        {hand && <Hand />}
       </div>
     </SceneFrameContext.Provider>
   );

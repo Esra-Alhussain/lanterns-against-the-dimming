@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import lanternMakerSource from '../../android/LanternMaker.kt?raw';
 import { initialState } from '../state/gameState';
 import {
   ENDING_HIGHLIGHT_RULES,
   MISSION1_OIL_LINE,
   MISSION4_REPEAT_LINE,
   endingCode,
+  spellbookExcerpt,
   mission1Code,
   mission4Code,
 } from './generate';
@@ -98,5 +100,49 @@ describe('endingCode', () => {
     const { highlights } = endingCode('var x = 1');
     expect(highlights).toEqual([]);
     expect(ENDING_HIGHLIGHT_RULES).toHaveLength(3);
+  });
+});
+
+describe('spellbookExcerpt', () => {
+  const file = [
+    'import something',
+    'fun App() {',
+    '    // spellbook:start',
+    '    var lit by remember { mutableStateOf(0) }',
+    '    if (lit > 1) {',
+    '        repeat(10) { lit++ }',
+    '    }',
+    '    // spellbook:end',
+    '    other()',
+    '}',
+  ].join('\n');
+
+  it('keeps only the lines between the markers and removes the common indent', () => {
+    expect(spellbookExcerpt(file)).toBe(
+      ['var lit by remember { mutableStateOf(0) }', 'if (lit > 1) {', '    repeat(10) { lit++ }', '}'].join('\n'),
+    );
+  });
+
+  it('returns the whole source when there are no markers', () => {
+    expect(spellbookExcerpt('a\nb')).toBe('a\nb');
+  });
+
+  it('feeds endingCode, which highlights the excerpt lines', () => {
+    const { lines, highlights } = endingCode(file);
+    expect(lines).toHaveLength(4);
+    expect(highlights.map((h) => h.caption)).toEqual([
+      'the switch that remembers',
+      'you built this with the repeat machine',
+    ]);
+  });
+
+  it('reads the real Kotlin file and finds all three highlighted lines', () => {
+    const { highlights, lines } = endingCode(lanternMakerSource);
+    expect(highlights.map((h) => h.caption).sort()).toEqual([
+      'the switch that remembers',
+      'you built this with jars',
+      'you built this with the repeat machine',
+    ]);
+    expect(Math.max(...lines.map((l) => l.text.length))).toBeLessThanOrEqual(42);
   });
 });

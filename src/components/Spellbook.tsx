@@ -1,11 +1,24 @@
+import type { CSSProperties } from 'react';
 import type { CodeLine } from '../spellbook/generate';
 import { ArtImage } from './ArtImage';
 import './Spellbook.css';
 
+export interface SpellbookCaption {
+  /** What the note says, for example "you built this with jars". */
+  note: string;
+  /** The line of code the note belongs to. */
+  code?: string;
+}
+
 interface SpellbookProps {
   lines: CodeLine[];
-  /** Short notes shown on the right-hand page, for example the captions in the ending. */
-  captions?: string[];
+  /** Notes shown on the right-hand page, for example the captions in the ending. */
+  captions?: SpellbookCaption[];
+  /**
+   * Shrinks the code so the longest line fits on the page (used for real app code, whose lines
+   * are longer than the short lines of the missions). Without it the code is at least 20px.
+   */
+  fit?: boolean;
 }
 
 const STATUS_LABEL: Record<CodeLine['status'], string> = {
@@ -18,9 +31,12 @@ const STATUS_LABEL: Record<CodeLine['status'], string> = {
  * The painted open book with code written on top. It only draws the lines it is given.
  * The lines come from the pure functions in `src/spellbook/generate.ts`.
  */
-export function Spellbook({ lines, captions }: SpellbookProps) {
+export function Spellbook({ lines, captions, fit = false }: SpellbookProps) {
+  const longest = Math.max(1, ...lines.map((line) => line.text.length));
+  const style = fit ? ({ '--chars': longest } as CSSProperties) : undefined;
+
   return (
-    <section className="spellbook" aria-label="Spellbook">
+    <section className={`spellbook${fit ? ' spellbook--fit' : ''}`} style={style} aria-label="Spellbook">
       <div className="spellbook__art" aria-hidden="true">
         <ArtImage
           name="ui-spellbook"
@@ -42,7 +58,10 @@ export function Spellbook({ lines, captions }: SpellbookProps) {
       {captions && captions.length > 0 && (
         <ul className="spellbook__captions">
           {captions.map((caption) => (
-            <li key={caption}>{caption}</li>
+            <li key={caption.note}>
+              {caption.code && <code>{caption.code}</code>}
+              <span>{caption.note}</span>
+            </li>
           ))}
         </ul>
       )}

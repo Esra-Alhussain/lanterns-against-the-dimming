@@ -63,11 +63,11 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - [x] 9.2 Build the title card with "Light the first lantern" and the Calm mode toggle and note.
   - _Requirements: R10, R3.5_
 
-- [ ] 10. Ending scene, `/android/LanternMaker.kt` and working phone mockup
-  - [ ] 10.1 Write `android/LanternMaker.kt` with real Jetpack Compose code containing the three highlighted lines.
-  - [ ] 10.2 Build the phone mockup with working "Light 10" and "Add oil" buttons and the "Oil running low!" chip.
-  - [ ] 10.3 Show the Kotlin file in the Spellbook with three highlighted, captioned lines.
-  - [ ] 10.4 Add the "Get the real Android project" link and the closing line.
+- [x] 10. Ending scene, `/android/LanternMaker.kt` and working phone mockup
+  - [x] 10.1 Write `android/LanternMaker.kt` with real Jetpack Compose code containing the three highlighted lines.
+  - [x] 10.2 Build the phone mockup with working "Light 10" and "Add oil" buttons and the "Oil running low!" chip.
+  - [x] 10.3 Show the Kotlin file in the Spellbook with three highlighted, captioned lines.
+  - [x] 10.4 Add the "Get the real Android project" link and the closing line.
   - _Requirements: R11_
 
 - [ ] 11. Ember companion, hints and soft sounds

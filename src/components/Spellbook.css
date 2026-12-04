@@ -201,3 +201,28 @@
     font-size: 18px;
   }
 }
+
+/* Real app code: the font shrinks so the longest line fits on the left page. */
+.spellbook--fit .spellbook__code {
+  font-size: max(10px, calc(31cqw / (var(--chars) * 0.62)));
+  line-height: 1.55;
+}
+
+.spellbook__captions li {
+  display: grid;
+  gap: 0.15em;
+}
+
+.spellbook__captions code {
+  font-family: var(--font-code);
+  font-size: 0.72em;
+  color: #7a4a22;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .spellbook--fit .spellbook__code {
+    font-size: 13px;
+    overflow-x: auto;
+  }
+}

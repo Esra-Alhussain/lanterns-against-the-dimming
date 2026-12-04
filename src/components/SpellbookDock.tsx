@@ -1,11 +1,11 @@
 import { useId, useState } from 'react';
 import type { CodeLine } from '../spellbook/generate';
-import { Spellbook } from './Spellbook';
+import { Spellbook, type SpellbookCaption } from './Spellbook';
 import './SpellbookDock.css';
 
 interface SpellbookDockProps {
   lines: CodeLine[];
-  captions?: string[];
+  captions?: SpellbookCaption[];
 }
 
 /**

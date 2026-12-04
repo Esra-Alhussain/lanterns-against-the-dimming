@@ -64,12 +64,32 @@ export const ENDING_HIGHLIGHT_RULES: { match: string; caption: string }[] = [
   { match: 'var lit by remember { mutableStateOf(0) }', caption: 'the switch that remembers' },
 ];
 
+export const EXCERPT_START = '// spellbook:start';
+export const EXCERPT_END = '// spellbook:end';
+
+/**
+ * The part of the source between the two spellbook markers, with the common indent removed.
+ * A source without markers is returned whole.
+ */
+export function spellbookExcerpt(source: string): string {
+  const lines = source.replace(/\r\n/g, '\n').split('\n');
+  const start = lines.findIndex((l) => l.trim() === EXCERPT_START);
+  const end = lines.findIndex((l) => l.trim() === EXCERPT_END);
+  if (start < 0 || end <= start) return source;
+
+  const block = lines.slice(start + 1, end);
+  const indents = block.filter((l) => l.trim()).map((l) => l.length - l.trimStart().length);
+  const cut = indents.length ? Math.min(...indents) : 0;
+  return block.map((l) => l.slice(cut)).join('\n');
+}
+
 /**
  * Ending: shows the real Kotlin source, with the three known lines highlighted.
  * The source text comes from `android/LanternMaker.kt`, so the screen and the file cannot differ.
+ * Only the part between the spellbook markers is shown, so the lines fit on a page.
  */
 export function endingCode(source: string): EndingCode {
-  const rawLines = source.replace(/\r\n/g, '\n').replace(/\s+$/, '').split('\n');
+  const rawLines = spellbookExcerpt(source).replace(/\r\n/g, '\n').replace(/\s+$/, '').split('\n');
   const highlights: EndingHighlight[] = [];
 
   const lines = rawLines.map((text, index): CodeLine => {
