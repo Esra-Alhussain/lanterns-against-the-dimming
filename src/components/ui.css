@@ -412,3 +412,39 @@
     transition: none;
   }
 }
+
+/* The painted ribbon: the picture is the background and the text sits in its middle. */
+.hint-ribbon[data-art='true'] {
+  min-width: min(22rem, 100%);
+  padding: 1.1rem 3.4rem;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+
+/* A new hint fades in. */
+.hint-ribbon__text {
+  display: block;
+  animation: hint-in 0.5s ease-out;
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+[data-motion='off'] .hint-ribbon__text {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint-ribbon__text {
+    animation: none;
+  }
+}

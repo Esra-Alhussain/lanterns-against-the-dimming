@@ -3,6 +3,7 @@ import { useSound } from '../audio/SoundContext';
 import { DarknessMeter } from '../components/DarknessMeter';
 import { Ember } from '../components/Ember';
 import { HintRibbon } from '../components/HintRibbon';
+import { useQueuedHint } from '../components/useQueuedHint';
 import { SceneFrame } from '../components/SceneFrame';
 import { darknessOf, isDoorUnlocked, missionsDone } from '../state/gameState';
 import { useGame } from '../state/GameContext';
@@ -23,6 +24,8 @@ const EDITING = new URLSearchParams(window.location.search).get('edit') === 'doo
 export function Hallway() {
   const { state, dispatch } = useGame();
   const [message, setMessage] = useState<string | null>(null);
+  /** The locked door Ember flies to while its message is shown. */
+  const [askedDoor, setAskedDoor] = useState<Door | null>(null);
   const [entering, setEntering] = useState<Door | null>(null);
   const [active, setActive] = useState<Door | null>(null);
   const [doors, setDoors] = useState<Door[]>(() => (EDITING ? loadEditedDoors() : DOORS));
@@ -73,6 +76,7 @@ export function Hallway() {
     const scene = door.scene;
     if (!scene || !isDoorUnlocked(state, door.number)) {
       setMessage(LOCKED_MESSAGE);
+      setAskedDoor(door);
       return;
     }
     // Walk in: zoom toward the door and fade out. Calm mode and reduced motion skip the zoom.
@@ -80,6 +84,16 @@ export function Hallway() {
     setEntering(door);
     timers.current.push(window.setTimeout(() => dispatch({ type: 'goto', scene }), quick ? QUICK_MS : WALK_IN_MS));
   };
+
+  // Ember waits at the bottom, and flies up to a locked door when it shows its message.
+  const emberAt =
+    message && askedDoor
+      ? {
+          x: askedDoor.corners.reduce((sum, c) => sum + c[0], 0) / 4,
+          y: Math.min(...askedDoor.corners.map((c) => c[1])) - 4,
+        }
+      : { x: 50, y: 82 };
+  const shownMessage = useQueuedHint(message);
 
   const unlockedDoors = doors.filter((d) => d.scene && isDoorUnlocked(state, d.number));
   const lockedDoors = doors.filter((d) => !(d.scene && isDoorUnlocked(state, d.number)));
@@ -106,6 +120,7 @@ export function Hallway() {
           <>
             {!EDITING && (
               <>
+                <Ember x={emberAt.x} y={emberAt.y} />
                 <CandleGlows />
                 <EyeGlints />
                 <FarShadows />
@@ -139,9 +154,8 @@ export function Hallway() {
               />
             ) : (
               <>
-                <Ember x={50} y={80} />
                 <div className="bottom-stack">
-                  <HintRibbon text={message} />
+                  <HintRibbon text={shownMessage} />
                 </div>
               </>
             )}

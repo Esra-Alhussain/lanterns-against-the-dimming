@@ -6,6 +6,7 @@ import { CornerButton } from '../components/CornerButton';
 import { DarknessMeter } from '../components/DarknessMeter';
 import { Ember } from '../components/Ember';
 import { HintRibbon } from '../components/HintRibbon';
+import { useQueuedHint } from '../components/useQueuedHint';
 import { LanternProp } from '../components/LanternProp';
 import { OilJar } from '../components/OilJar';
 import { RevealCard } from '../components/RevealCard';
@@ -42,6 +43,7 @@ export function Mission1() {
   const { oil, revealed } = state.m1;
   const phase = oilPhase(oil);
   const [puffs, setPuffs] = useState(0);
+  const hint = useQueuedHint(mission1Hint(oil));
   const { chime } = useSound();
 
   // A warm chime when the room lights up.
@@ -71,7 +73,7 @@ export function Mission1() {
   };
 
   // Ember hovers by the part of the bench that needs attention.
-  const emberAt = phase === 'high' ? { x: JAR.x, y: 40 } : { x: LANTERN.x, y: 40 };
+  const emberAt = phase === 'high' ? { x: JAR.x + 3, y: JAR.y - 26 } : { x: LANTERN.x + 4, y: LANTERN.y - 26 };
 
   return (
     <SceneFrame
@@ -95,6 +97,7 @@ export function Mission1() {
           onClick={() => change(1)}
         />
         {puffs > 0 && <SmokePuff key={puffs} x={JAR.x} y={JAR.y - 14} />}
+        <Ember x={emberAt.x} y={emberAt.y} />
         {phase === 'exact' && <Bloom x={LANTERN.x} y={LANTERN.y} />}
         {(phase === 'exact' || revealed) && <CandleGlows candles={SHELF_CANDLES} />}
         </>
@@ -107,9 +110,8 @@ export function Mission1() {
           <DarknessMeter percent={darknessOf(state)} />
           <p className="scroll-note">{MISSION1_TEXT.scroll}</p>
           <SpellbookDock lines={mission1Code(state.m1)} />
-          <Ember x={emberAt.x} y={emberAt.y} />
           <div className="bottom-stack">
-            <HintRibbon text={mission1Hint(oil)} />
+            <HintRibbon text={hint} />
           </div>
           {revealed && <RevealCard {...MISSION1_TEXT.reveal} onContinue={finish} />}
         </>

@@ -5,6 +5,7 @@ import { CornerButton } from '../components/CornerButton';
 import { DarknessMeter } from '../components/DarknessMeter';
 import { Ember } from '../components/Ember';
 import { HintRibbon } from '../components/HintRibbon';
+import { useQueuedHint } from '../components/useQueuedHint';
 import { LanternPile } from '../components/LanternPile';
 import { Prop } from '../components/Prop';
 import { RevealCard } from '../components/RevealCard';
@@ -34,6 +35,7 @@ export function Mission4() {
   const m4 = state.m4;
   const [puffs, setPuffs] = useState(0);
   const { chime } = useSound();
+  const hint = useQueuedHint(mission4Hint(m4));
 
   // A warm chime when the city lights up.
   useEffect(() => {
@@ -51,6 +53,9 @@ export function Mission4() {
     dispatch({ type: 'goto', scene: 'ending' });
   };
 
+  // Ember waits by the buttons at first, then flies up to the machine once it wakes.
+  const emberAt = m4.machineAwake ? { x: MACHINE.x + 15, y: MACHINE.y - 24 } : { x: 30, y: 66 };
+
   const nudge = (amount: number) => dispatch({ type: 'setDial', dial: m4.dial + amount });
   const locked = m4.revealed;
 
@@ -59,7 +64,12 @@ export function Mission4() {
       background="room-workshop-dark"
       litBackground="room-workshop-lit"
       lit={m4.revealed}
-      stageOverlay={puffs > 0 ? <SmokePuff key={puffs} x={MACHINE.x} y={MACHINE.y - 10} /> : null}
+      stageOverlay={
+        <>
+          {puffs > 0 && <SmokePuff key={puffs} x={MACHINE.x} y={MACHINE.y - 10} />}
+          <Ember x={emberAt.x} y={emberAt.y} />
+        </>
+      }
       corner={
         <>
           <CornerButton onClick={() => dispatch({ type: 'goto', scene: 'hallway' })}>
@@ -68,9 +78,8 @@ export function Mission4() {
           <DarknessMeter percent={darknessOf(state)} />
           <p className="scroll-note">{MISSION4_TEXT.scroll}</p>
           <SpellbookDock lines={mission4Code(m4)} />
-          <Ember x={12} y={76} />
           <div className="bottom-stack">
-            <HintRibbon text={mission4Hint(m4)} />
+            <HintRibbon text={hint} />
             <div className="control-panel">
               <p className="control-panel__count">
                 Lanterns made: {lanternCount(m4)} / {LANTERN_TARGET}
