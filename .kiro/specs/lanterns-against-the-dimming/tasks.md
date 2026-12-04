@@ -76,7 +76,7 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - [x] 11.3 Add soft sounds that start after a user gesture and respect calm mode.
   - _Requirements: R12_
 
-- [ ] 12. Swap placeholders for real art as files arrive
+- [ ] 12. Swap placeholders for real art as files arrive (done for everything that has arrived; only `obj-scroll` is still missing)
   - Check each file in section 9 against `public/art/`. Missing today: all `obj-*` files. Convert or add `.png` versions as they arrive. Confirm there are no text baked into images.
   - _Requirements: R13_
 
@@ -86,7 +86,7 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - [x] 13.3 Check `prefers-reduced-motion` and calm mode for all motion.
   - _Requirements: R14_
 
-- [ ] 14. README and final deploy
+- [x] 14. README and final deploy
   - Write README (what it is, how to play, how it was built with Kiro, license, credits).
   - Run the Definition of done checklist, confirm tests pass, push, and confirm the public URL and PWA install.
   - _Requirements: R15, R1_
