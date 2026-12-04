@@ -1,0 +1,219 @@
+/* Fog, smoke and dust: the scene is alive. */
+
+/* ---------- Fog drifting along the floor ---------- */
+
+.fog {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fog__layer {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  animation: fog-drift 90s linear infinite;
+}
+
+/* Each layer is a row of soft purple clouds. Two copies side by side make the drift seamless. */
+.fog__layer--far {
+  bottom: 18%;
+  height: 26%;
+  opacity: 0.35;
+  filter: blur(6px);
+  background-image:
+    radial-gradient(ellipse 22% 42% at 12% 58%, rgba(139, 107, 217, 0.55), transparent 72%),
+    radial-gradient(ellipse 26% 36% at 47% 66%, rgba(110, 80, 190, 0.5), transparent 72%),
+    radial-gradient(ellipse 20% 40% at 82% 55%, rgba(139, 107, 217, 0.5), transparent 72%);
+  animation-duration: 140s;
+}
+
+.fog__layer--mid {
+  bottom: 5%;
+  height: 30%;
+  opacity: 0.45;
+  filter: blur(4px);
+  background-image:
+    radial-gradient(ellipse 26% 46% at 20% 62%, rgba(139, 107, 217, 0.6), transparent 72%),
+    radial-gradient(ellipse 22% 40% at 58% 56%, rgba(100, 70, 180, 0.55), transparent 72%),
+    radial-gradient(ellipse 24% 44% at 90% 64%, rgba(139, 107, 217, 0.5), transparent 72%);
+  animation-duration: 95s;
+  animation-direction: reverse;
+}
+
+.fog__layer--near {
+  bottom: -6%;
+  height: 28%;
+  opacity: 0.5;
+  filter: blur(3px);
+  background-image:
+    radial-gradient(ellipse 30% 48% at 10% 70%, rgba(139, 107, 217, 0.6), transparent 74%),
+    radial-gradient(ellipse 24% 42% at 52% 74%, rgba(120, 90, 200, 0.55), transparent 74%),
+    radial-gradient(ellipse 28% 46% at 86% 68%, rgba(139, 107, 217, 0.55), transparent 74%);
+  animation-duration: 65s;
+}
+
+@keyframes fog-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Fog seeping from under a locked door (the hallway puts one under each locked door). */
+.seep {
+  position: absolute;
+  width: 8%;
+  height: 4%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.seep span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(150, 120, 230, 0.75), transparent 72%);
+  filter: blur(3px);
+  opacity: 0;
+  animation: seep 7s ease-in-out infinite;
+}
+
+.seep span:nth-child(2) {
+  animation-delay: 2.3s;
+}
+
+.seep span:nth-child(3) {
+  animation-delay: 4.6s;
+}
+
+@keyframes seep {
+  0% {
+    transform: translate(0, 0) scale(0.4, 0.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(var(--seep-dx, 0), 120%) scale(2.2, 1.4);
+    opacity: 0;
+  }
+}
+
+/* ---------- Smoke reaching toward the lantern ---------- */
+
+.smoke-wisps {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.smoke-wisps span {
+  position: absolute;
+  margin: -10vmin 0 0 -10vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 107, 217, 0.5), rgba(110, 80, 190, 0.18) 45%, transparent 70%);
+  filter: blur(8px);
+  opacity: 0.7;
+  /* Each wisp leans toward the lantern: a share of the way from where it starts to the light. */
+  transform: translate(
+    calc((var(--light-x) - var(--frame-w) * var(--ax)) * 0.16),
+    calc((var(--light-y) - var(--frame-h) * var(--ay)) * 0.16)
+  );
+  animation: wisp-breathe 9s ease-in-out infinite;
+}
+
+@keyframes wisp-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* ---------- Dust floating in the light ---------- */
+
+.dust-in-light {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  /* Only the part inside the lantern light shows. */
+  -webkit-mask-image: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    #000 0,
+    #000 calc(var(--light-r) * 0.55),
+    transparent calc(var(--light-r) * 1.05)
+  );
+  mask-image: radial-gradient(
+    circle at var(--light-x) var(--light-y),
+    #000 0,
+    #000 calc(var(--light-r) * 0.55),
+    transparent calc(var(--light-r) * 1.05)
+  );
+}
+
+.dust-in-light span {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 230, 170, 0.9);
+  box-shadow: 0 0 6px 1px rgba(255, 200, 110, 0.6);
+  animation: dust-float linear infinite;
+}
+
+@keyframes dust-float {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.2;
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(14px, -22px);
+    opacity: 0.55;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-6px, -48px);
+    opacity: 0.2;
+  }
+}
+
+/* ---------- Calm mode and reduced motion: still, soft, no drifting ---------- */
+
+[data-motion='off'] .fog__layer,
+[data-motion='off'] .seep span,
+[data-motion='off'] .smoke-wisps span,
+[data-motion='off'] .dust-in-light span {
+  animation: none;
+}
+
+[data-motion='off'] .seep span {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fog__layer,
+  .seep span,
+  .smoke-wisps span,
+  .dust-in-light span {
+    animation: none;
+  }
+  .seep span {
+    opacity: 0.4;
+  }
+}

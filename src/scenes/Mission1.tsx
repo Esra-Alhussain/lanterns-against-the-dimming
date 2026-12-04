@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSound } from '../audio/SoundContext';
 import { Bloom } from '../components/Bloom';
 import { BrassButton } from '../components/BrassButton';
 import { CornerButton } from '../components/CornerButton';
@@ -32,6 +33,12 @@ export function Mission1() {
   const { oil, revealed } = state.m1;
   const phase = oilPhase(oil);
   const [puffs, setPuffs] = useState(0);
+  const { chime } = useSound();
+
+  // A warm chime when the room lights up.
+  useEffect(() => {
+    if (phase === 'exact') chime();
+  }, [phase, chime]);
 
   // With exactly 3 oil the room lights up. The reveal card follows a moment later,
   // unless the player changes the oil first.
@@ -62,6 +69,26 @@ export function Mission1() {
       background="room-bench-dark"
       litBackground="room-bench-lit"
       lit={phase === 'exact'}
+      stageOverlay={
+        <>
+        <BrassButton
+          label="Less oil"
+          symbol="−"
+          {...LESS}
+          disabled={revealed || oil <= OIL_MIN}
+          onClick={() => change(-1)}
+        />
+        <BrassButton
+          label="More oil"
+          symbol="+"
+          {...MORE}
+          disabled={revealed || oil >= OIL_MAX}
+          onClick={() => change(1)}
+        />
+        {puffs > 0 && <SmokePuff key={puffs} x={JAR.x} y={JAR.y - 14} />}
+        {phase === 'exact' && <Bloom x={LANTERN.x} y={LANTERN.y} />}
+        </>
+      }
       corner={
         <>
           <CornerButton onClick={() => dispatch({ type: 'goto', scene: 'hallway' })}>
@@ -70,22 +97,6 @@ export function Mission1() {
           <DarknessMeter percent={darknessOf(state)} />
           <p className="scroll-note">{MISSION1_TEXT.scroll}</p>
           <SpellbookDock lines={mission1Code(state.m1)} />
-          <BrassButton
-            label="Less oil"
-            symbol="−"
-            {...LESS}
-            disabled={revealed || oil <= OIL_MIN}
-            onClick={() => change(-1)}
-          />
-          <BrassButton
-            label="More oil"
-            symbol="+"
-            {...MORE}
-            disabled={revealed || oil >= OIL_MAX}
-            onClick={() => change(1)}
-          />
-          {puffs > 0 && <SmokePuff key={puffs} x={JAR.x} y={JAR.y - 14} />}
-          {phase === 'exact' && <Bloom x={LANTERN.x} y={LANTERN.y} />}
           <Ember x={emberAt.x} y={emberAt.y} />
           <div className="bottom-stack">
             <HintRibbon text={mission1Hint(oil)} />

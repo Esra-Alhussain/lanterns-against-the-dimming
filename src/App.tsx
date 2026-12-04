@@ -4,6 +4,7 @@ import { Hallway } from './scenes/Hallway';
 import { Intro } from './scenes/Intro';
 import { Mission1 } from './scenes/Mission1';
 import { Mission4 } from './scenes/Mission4';
+import { SoundProvider } from './audio/SoundContext';
 import { GameProvider, useGame } from './state/GameContext';
 
 function SceneRouter() {
@@ -31,7 +32,9 @@ function SceneRouter() {
 export function App() {
   return (
     <GameProvider>
-      <SceneRouter />
+      <SoundProvider>
+        <SceneRouter />
+      </SoundProvider>
     </GameProvider>
   );
 }

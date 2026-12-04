@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSound } from '../audio/SoundContext';
 import { CornerButton } from '../components/CornerButton';
 import { DarknessMeter } from '../components/DarknessMeter';
 import { Ember } from '../components/Ember';
@@ -30,6 +31,12 @@ export function Mission4() {
   const { state, dispatch } = useGame();
   const m4 = state.m4;
   const [puffs, setPuffs] = useState(0);
+  const { chime } = useSound();
+
+  // A warm chime when the city lights up.
+  useEffect(() => {
+    if (m4.revealed) chime();
+  }, [m4.revealed, chime]);
 
   const pull = () => {
     // A wrong pull sends up a puff of smoke at the machine. The meter does not change.
@@ -50,6 +57,7 @@ export function Mission4() {
       background="room-workshop-dark"
       litBackground="room-workshop-lit"
       lit={m4.revealed}
+      stageOverlay={puffs > 0 ? <SmokePuff key={puffs} x={MACHINE.x} y={MACHINE.y - 10} /> : null}
       corner={
         <>
           <CornerButton onClick={() => dispatch({ type: 'goto', scene: 'hallway' })}>
@@ -58,7 +66,6 @@ export function Mission4() {
           <DarknessMeter percent={darknessOf(state)} />
           <p className="scroll-note">{MISSION4_TEXT.scroll}</p>
           <SpellbookDock lines={mission4Code(m4)} />
-          {puffs > 0 && <SmokePuff key={puffs} x={MACHINE.x} y={MACHINE.y - 10} />}
           <Ember x={12} y={76} />
           <div className="bottom-stack">
             <HintRibbon text={mission4Hint(m4)} />

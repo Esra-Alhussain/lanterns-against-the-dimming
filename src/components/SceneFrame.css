@@ -2,22 +2,48 @@
   --light-x: 50%;
   --light-y: 50%;
   --light-r: 180px;
+  --frame-w: 1280px;
+  --frame-h: 720px;
+  --hand-w: clamp(200px, 24vw, 380px);
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
   background: var(--deepest);
+  /* The stage below is sized from the frame, so the frame must not depend on its content. */
+  container-type: size;
   /* A finger moving the light must not scroll or zoom the page. */
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.scene-frame__background,
-.scene-frame__content,
-.scene-frame__dark {
+/*
+ * The stage has the same shape as the art (1920 x 1072) and always covers the frame, like
+ * object-fit: cover. Anything placed by percent on the stage lines up with the painting.
+ */
+.stage {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(100cqh * 1.791));
+  height: max(100cqh, calc(100cqw / 1.791));
+  transform: translate(-50%, -50%);
+}
+
+.stage--back {
+  z-index: 0;
+}
+
+/* Objects sit above the background and below the darkness, so only the light reveals them. */
+.stage--content {
+  z-index: 1;
+}
+
+/* Things that stay visible above the darkness, such as door glows and brass buttons. */
+.stage--overlay {
+  z-index: 4;
+  pointer-events: none;
 }
 
 .scene-frame__placeholder {
@@ -26,94 +52,110 @@
   background: radial-gradient(circle at 50% 60%, var(--panel), var(--night) 60%, var(--deepest));
 }
 
-/* Objects sit above the background and below the darkness, so only the light reveals them. */
-.scene-frame__content {
-  z-index: 1;
-}
-
-/* Dark overlay with a soft circle of light cut out of it. */
+/* Dark overlay with a soft circle of light cut out of it. The light shines from the lantern. */
 .scene-frame__dark {
+  position: absolute;
+  inset: 0;
   z-index: 2;
   pointer-events: none;
   background: radial-gradient(
     circle at var(--light-x) var(--light-y),
-    rgba(255, 181, 71, 0.1) 0,
+    rgba(255, 181, 71, 0.16) 0,
     transparent calc(var(--light-r) * 0.45),
     rgba(5, 7, 13, 0.5) calc(var(--light-r) * 0.8),
     rgba(5, 7, 13, 0.85) var(--light-r)
   );
-  animation: lantern-flicker 3.2s ease-in-out infinite;
 }
 
-@keyframes lantern-flicker {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  45% {
-    opacity: 0.94;
-  }
-  60% {
-    opacity: 0.98;
-  }
-}
-
-/* Calm mode and reduced motion: steady light, no flicker, no sway. */
-[data-motion='off'] .scene-frame__dark {
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scene-frame__dark {
-    animation: none;
-  }
-}
-
-/* Lantern hand in the bottom-right corner. It is small and follows the pointer a little. */
+/*
+ * The hand holds the lantern. The scene moves it so the flame sits exactly on the light point.
+ * In the art (1200 x 981) the flame is at 20.4% across and 63.2% down, and the grip is at 17.5% / 12%.
+ */
 .hand {
   position: absolute;
   z-index: 3;
-  right: 0;
-  bottom: 0;
-  width: clamp(100px, 15vw, 200px);
+  left: 0;
+  top: 0;
+  width: var(--hand-w);
   aspect-ratio: 1200 / 981;
   pointer-events: none;
-  transform: translate(var(--hand-dx, 0), var(--hand-dy, 0)) rotate(var(--hand-tilt, 0deg));
-  transform-origin: 80% 100%;
-  transition: transform 0.35s ease-out;
+  transform: translate(
+      calc(var(--light-x) - var(--hand-w) * 0.204),
+      calc(var(--light-y) - var(--hand-w) * 0.5167)
+    )
+    rotate(var(--hand-tilt, 0deg));
+  transform-origin: 17.5% 12%;
+  will-change: transform;
 }
 
 .hand__sway {
+  position: relative;
   width: 100%;
   height: 100%;
-  transform-origin: 80% 100%;
+  transform-origin: 17.5% 12%;
   animation: hand-sway 5s ease-in-out infinite;
 }
 
 @keyframes hand-sway {
   0%,
   100% {
-    transform: rotate(-1.5deg) translateY(0);
+    transform: rotate(-0.8deg) translateY(0);
   }
   50% {
-    transform: rotate(1.5deg) translateY(-4px);
+    transform: rotate(0.8deg) translateY(-2px);
   }
 }
 
-[data-motion='off'] .hand__sway {
+/* Warm light shining out of the lantern, flickering like a candle. */
+.hand__glow {
+  position: absolute;
+  left: 20.4%;
+  top: 63.2%;
+  width: 62%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 150, 0.75), rgba(255, 181, 71, 0.3) 38%, transparent 68%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: candle-flicker 1.3s ease-in-out infinite;
+}
+
+@keyframes candle-flicker {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  18% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(-50%, -52%) scale(1.05);
+  }
+  57% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.97);
+  }
+  80% {
+    opacity: 0.95;
+    transform: translate(-50%, -51%) scale(1.03);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+[data-motion='off'] .hand__sway,
+[data-motion='off'] .hand__glow {
   animation: none;
 }
 
-[data-motion='off'] .hand {
-  transition: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hand {
-    transform: none;
-    transition: none;
-  }
-  .hand__sway {
+  .hand__sway,
+  .hand__glow {
     animation: none;
   }
 }
