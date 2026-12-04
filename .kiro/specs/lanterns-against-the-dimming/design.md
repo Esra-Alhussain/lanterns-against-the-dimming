@@ -1,4 +1,4 @@
-# Design: Lanterns Against the Dimming
+# Design: Haunted Code: The Dimming
 
 Implements `requirements.md`. Source of truth: `KIRO-BUILD-PLAN.md`.
 

@@ -1,4 +1,4 @@
-# KIRO BUILD PLAN: Lanterns Against the Dimming
+# KIRO BUILD PLAN: Haunted Code: The Dimming
 
 > **For Kiro:** this file is the single source of truth for the project. Read all of it before creating the spec. Follow it step by step. When something is unclear, choose the simplest option that keeps the game playable, and note the choice in the spec.
 
@@ -73,7 +73,7 @@ Four full-screen images shown one by one, each with a slow zoom (Ken Burns), a f
 2. `intro-2-dimming-arrives.jpg`: "Then the Dimming came. It swallows every light it touches."
 3. `intro-3-last-workshop.jpg`: "Only one light was left: the old lantern workshop."
 4. `intro-4-take-the-lantern.jpg`: "Lanterns can push it back. But first, you must learn how they are made."
-Then a title card: **"Lanterns Against the Dimming"**, a button **"Light the first lantern"**, and a **Calm mode** toggle (note: "no flashing, soft sounds").
+Then a title card: **"Haunted Code: The Dimming"**, a button **"Light the first lantern"**, and a **Calm mode** toggle (note: "no flashing, soft sounds").
 
 ### Scene 2 · Hallway (the map)
 - Background `room-hallway.jpg`. 8 doors. Code adds an amber glow (`ui-door-glow.png` or CSS) to playable doors.

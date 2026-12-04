@@ -18,7 +18,7 @@ export const INTRO_SLIDES: IntroSlide[] = [
 /** Each picture stays on screen for about seven seconds. */
 export const SLIDE_MS = 7000;
 
-export const TITLE = 'Lanterns Against the Dimming';
+export const TITLE = 'Haunted Code: The Dimming';
 export const START_LABEL = 'Light the first lantern';
 export const CALM_LABEL = 'Calm mode';
 export const CALM_NOTE = 'no flashing, soft sounds';

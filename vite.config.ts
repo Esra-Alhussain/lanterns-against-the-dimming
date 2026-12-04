@@ -33,8 +33,8 @@ export default defineConfig({
         ],
       },
       manifest: {
-        name: 'Lanterns Against the Dimming',
-        short_name: 'Lanterns',
+        name: 'Haunted Code: The Dimming',
+        short_name: 'Haunted Code',
         description: 'A cozy lantern game that teaches your first programming ideas.',
         theme_color: '#0E1220',
         background_color: '#0E1220',

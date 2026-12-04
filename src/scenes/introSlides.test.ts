@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { INTRO_SLIDES, SLIDE_MS, nextPhase } from './introSlides';
+import { INTRO_SLIDES, SLIDE_MS, TITLE, nextPhase } from './introSlides';
 
 describe('intro slides', () => {
   it('has the four pictures and lines from the plan', () => {
@@ -15,6 +15,10 @@ describe('intro slides', () => {
       'Only one light was left: the old lantern workshop.',
       'Lanterns can push it back. But first, you must learn how they are made.',
     ]);
+  });
+
+  it('is called Haunted Code: The Dimming on the title card', () => {
+    expect(TITLE).toBe('Haunted Code: The Dimming');
   });
 
   it('shows each picture for about seven seconds', () => {

@@ -1,4 +1,4 @@
-# Requirements: Lanterns Against the Dimming
+# Requirements: Haunted Code: The Dimming
 
 Source of truth: `KIRO-BUILD-PLAN.md` (repo root). Section numbers below refer to that file.
 
@@ -119,7 +119,7 @@ Deadline: Dec 4, 2026, 2:00 p.m. PT (Kiroween 2026, Costume Contest).
    3. "Only one light was left: the old lantern workshop."
    4. "Lanterns can push it back. But first, you must learn how they are made."
 2. THE intro SHALL have a Skip button, and tapping SHALL advance to the next image.
-3. AFTER the fourth image, THE game SHALL show a title card "Lanterns Against the Dimming", a "Light the first lantern" button, and a Calm mode toggle with the note "no flashing, soft sounds".
+3. AFTER the fourth image, THE game SHALL show a title card "Haunted Code: The Dimming", a "Light the first lantern" button, and a Calm mode toggle with the note "no flashing, soft sounds".
 
 ### R11. Ending
 1. THE scene SHALL use `end-city-lit` as the background.

@@ -1,7 +1,7 @@
 ---
 inclusion: always
 ---
-# Product: Lanterns Against the Dimming
+# Product: Haunted Code: The Dimming
 A spooky but cozy first-person web game that teaches total beginners their first programming
 ideas visually, on the path to Android development (Kotlin + Jetpack Compose).
 Core rule: The Dimming is confusion made visible. Lantern light is understanding made visible.

@@ -1,4 +1,4 @@
-# Lanterns Against the Dimming
+# Haunted Code: The Dimming
 
 A spooky but cozy first-person web game that teaches total beginners their first programming ideas, one lantern at a time. It is the first step on a path toward Android development with Kotlin and Jetpack Compose.
 

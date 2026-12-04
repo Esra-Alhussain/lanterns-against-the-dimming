@@ -1,4 +1,4 @@
-# Tasks: Lanterns Against the Dimming
+# Tasks: Haunted Code: The Dimming
 
 Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every task with a clear message. Push at the end of each day.
 
