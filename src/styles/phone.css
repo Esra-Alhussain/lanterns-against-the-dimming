@@ -43,20 +43,26 @@
     top: calc(max(16px, env(safe-area-inset-top)) + 3.4rem);
   }
 
-  .missions-done,
-  .scroll-note {
+  .missions-done {
     top: calc(max(16px, env(safe-area-inset-top)) + 5.5rem);
   }
 
   .scroll-note {
+    top: calc(max(16px, env(safe-area-inset-top)) + 5.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 32px);
     padding: 0.5rem 1rem;
     font-size: 1rem;
+    text-align: center;
   }
 
   /* The hint and the controls sit above the sound button. */
   .bottom-stack {
+    left: 12px;
     bottom: calc(max(12px, env(safe-area-inset-bottom)) + 56px);
     width: calc(100% - 24px);
+    justify-items: center;
   }
 
   .hint-ribbon {
@@ -112,5 +118,73 @@
 
   .ending__title {
     font-size: 1.5rem;
+  }
+}
+
+/*
+ * A phone held sideways is only about 390px tall. The goal note gets smaller, the hint takes no room
+ * while it is empty, and the controls are tighter, so nothing overlaps.
+ */
+@media (max-height: 520px) {
+  .scroll-note {
+    top: calc(max(20px, 1.5vh) + 3rem);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .hint-ribbon[data-empty='true'] {
+    display: none;
+  }
+
+  /*
+   * Too short for the hint and the controls to stack: they go side by side instead, using the
+   * width of the left half rather than its height, so the controls never climb over the hint.
+   */
+  .bottom-stack {
+    grid-auto-flow: column;
+    align-items: end;
+    gap: 0.5rem;
+    width: calc(96% - 56px);
+  }
+
+  .hint-ribbon {
+    max-width: 18rem;
+    font-size: 0.8rem;
+  }
+
+  .hint-ribbon[data-art='true'] {
+    padding: 0.7rem 2rem;
+    min-width: 0;
+  }
+
+  .control-panel {
+    flex: 0 0 auto;
+    gap: 0.35rem;
+    padding: 0.45rem 0.7rem;
+  }
+
+  .control-panel__count {
+    font-size: 0.85rem;
+  }
+
+  .panel-button--small,
+  .panel-button {
+    min-height: 40px;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+  }
+
+  .corner-button,
+  .spellbook-toggle {
+    min-height: 40px;
+  }
+
+  /*
+   * In this cramped strip the stage covers the whole height, so the brass +/- buttons (placed by
+   * percent on the art) would land low enough to sit on top of the hint ribbon. Pull them up a
+   * little so the bench stays clear of the ribbon underneath it.
+   */
+  .brass-button {
+    --brass-button-y: 58%;
   }
 }

@@ -46,7 +46,7 @@ export function Spellbook({ lines, captions, fit = false }: SpellbookProps) {
   }, [shown, pageFlip]);
   const longest = Math.max(1, ...lines.map((line) => line.text.length));
   // The scene gives the page sizes to the CSS, so the code is scaled to fit the page, not the other way round.
-  const style = fit ? ({ '--chars': longest, '--lines': Math.max(1, lines.length) } as CSSProperties) : undefined;
+  const style = { '--chars': longest, '--lines': Math.max(1, lines.length) } as CSSProperties;
 
   return (
     <section className={`spellbook${fit ? ' spellbook--fit' : ''}`} style={style} aria-label="Spellbook">

@@ -19,7 +19,7 @@ export function BrassButton({ label, symbol, x, y, disabled = false, onClick }: 
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      style={{ left: `${x}%`, top: `${y}%` }}
+      style={{ left: `${x}%`, top: `var(--brass-button-y, ${y}%)` }}
     >
       <span aria-hidden="true">{symbol}</span>
     </button>

@@ -1,24 +1,30 @@
-/* Desktop: the book sits on the right side of the scene, above the darkness. */
+/*
+ * Desktop: the book sits on the right side of the scene, above the darkness.
+ * It is about 38% of the screen width, starts below the top bar (the back button, the Darkness meter
+ * and the goal note, which are above it), and keeps a clear margin from the right edge.
+ * The hint and the controls stay in the left half, so they never touch it.
+ */
 .spellbook-dock {
   position: absolute;
   z-index: 4;
-  right: 1vw;
-  top: 14%;
-  width: min(54vw, 780px);
+  right: max(24px, 1.6vw);
+  top: 28%;
+  width: min(38cqw, 760px);
 }
 
 .spellbook-toggle {
   display: none;
 }
 
-/* Phone: bottom sheet that slides up. */
-@media (max-width: 700px) {
+/* Phone or small window: the book is too small to read, so it becomes a bottom sheet that slides up. */
+@media (max-width: 1000px) {
   .spellbook-dock {
     right: 0;
     left: 0;
     top: auto;
     bottom: 0;
     width: 100%;
+    z-index: 7;
     max-height: 55%;
     overflow-y: auto;
     transform: translateY(100%);

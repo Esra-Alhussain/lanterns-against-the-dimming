@@ -60,7 +60,7 @@
 /* Darkness meter, top centre. */
 .darkness-meter {
   position: absolute;
-  z-index: 4;
+  z-index: 6;
   top: max(16px, env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
@@ -186,7 +186,7 @@
 /* Name-reveal card. */
 .reveal-backdrop {
   position: absolute;
-  z-index: 6;
+  z-index: 20;
   inset: 0;
   display: grid;
   place-items: center;
@@ -260,16 +260,20 @@
 }
 
 /* Bottom control area: hint ribbon above the mission controls. */
+/*
+ * The hint and the controls sit in the left half of the screen, like a subtitle bar under the workbench.
+ * They start to the right of the sound button, stay inside 48% of the width (so they never reach the
+ * Spellbook on the right), and are above the Spellbook if they ever meet.
+ */
 .bottom-stack {
   position: absolute;
-  z-index: 4;
-  left: 50%;
+  z-index: 5;
+  left: calc(max(24px, 1.6vw) + 56px);
   bottom: max(16px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
   display: grid;
   gap: 0.75rem;
-  justify-items: center;
-  width: min(34rem, calc(100% - 32px));
+  justify-items: start;
+  width: min(34rem, calc(48% - 56px));
 }
 
 .control-panel {
@@ -326,19 +330,19 @@
 /* Scroll with the mission goal, top centre under the darkness meter. */
 .scroll-note {
   position: absolute;
-  z-index: 4;
-  top: calc(max(16px, env(safe-area-inset-top)) + 3rem);
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: min(30rem, calc(100% - 32px));
-  padding: 0.65rem 1.5rem;
+  z-index: 6;
+  /* In the left half, under the back button. The Spellbook is on the right and lower. */
+  top: calc(max(20px, 1.5vh, env(safe-area-inset-top, 0px)) + 3.6rem);
+  left: max(24px, 1.6vw, env(safe-area-inset-left, 0px));
+  max-width: min(26rem, 48%);
+  padding: 0.65rem 1.25rem;
   border-radius: 6px 12px 6px 12px;
   border: 2px solid #7a4a22;
   background: var(--parchment);
   color: var(--ink);
   font-size: 1.15rem;
   font-weight: 700;
-  text-align: center;
+  text-align: left;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
   pointer-events: none;
 }

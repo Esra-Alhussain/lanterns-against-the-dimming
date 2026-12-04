@@ -47,20 +47,25 @@
   border: 4px solid #7a4a22;
 }
 
+/*
+ * The code box is the left page (x 21% to 48%, y 11% to 66% of the book). It clips, so no line can
+ * cross the crease or run off the page. The text is as big as the page allows, but at most 20px:
+ * small enough that the longest line fits the page width and all the lines fit its height.
+ */
 .spellbook__code {
   position: absolute;
-  left: 19.5%;
-  top: 10%;
-  width: 31%;
-  height: 58%;
+  left: 21%;
+  top: 11%;
+  width: 27%;
+  height: 55%;
   margin: 0;
-  overflow: visible;
+  overflow: hidden;
   font-family: var(--font-code);
-  font-size: max(20px, 2.6cqw);
+  /* Each line also has about 1em of padding and a 3px border, so those are counted in the width. */
+  font-size: max(8px, min(20px, calc((27cqw - 4px) / (var(--chars) * 0.6 + 1)), calc(29cqw / (var(--lines) * 1.7))));
   line-height: 1.7;
   white-space: pre;
 }
-
 .spellbook__line {
   position: relative;
   display: block;
@@ -87,7 +92,7 @@
 
 .spellbook__wisp {
   position: absolute;
-  right: -0.2em;
+  right: 0.1em;
   top: -0.6em;
   width: 1.1em;
   height: 1.1em;
@@ -172,8 +177,8 @@
   }
 }
 
-/* Phone: a parchment sheet with normal-size text instead of the painted book. */
-@media (max-width: 700px) {
+/* Phone or small window: a parchment sheet with normal-size text instead of the painted book. */
+@media (max-width: 1000px) {
   .spellbook {
     aspect-ratio: auto;
     container-type: normal;
@@ -217,7 +222,7 @@
   height: 55%;
   overflow: hidden;
   /* Small enough for the longest line to fit the page width, and for all the lines to fit its height. */
-  font-size: max(6px, min(calc(27cqw / (var(--chars) * 0.6)), calc(29cqw / (var(--lines) * 1.5))));
+  font-size: max(6px, min(calc((27cqw - 3px) / (var(--chars) * 0.6 + 0.6)), calc(29cqw / (var(--lines) * 1.5))));
   line-height: 1.5;
 }
 
