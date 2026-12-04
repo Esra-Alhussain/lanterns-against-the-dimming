@@ -1,0 +1,114 @@
+/*
+ * Small screens (a phone is 390px wide). These rules come last, so they win over the
+ * component styles.
+ */
+
+/*
+ * Portrait: the painting is wide, so "cover" would show only a thin slice of it and cut off the
+ * doors, the jar and the lantern. Instead the whole painting fits the width, and the rest of the
+ * screen is dark, with room for the buttons and the hint.
+ */
+@media (max-aspect-ratio: 1/1) {
+  .stage {
+    width: 100cqw;
+    height: calc(100cqw / 1.791);
+    top: 44%;
+  }
+}
+
+@media (max-width: 700px) {
+  .scene-frame {
+    --hand-w: clamp(150px, 42vw, 240px);
+  }
+
+  /* Row 1: back button and Spellbook button. Row 2: darkness meter. Row 3: the goal. */
+  .corner-button {
+    min-height: 44px;
+    max-width: calc(50% - 20px);
+    padding: 0.5rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .spellbook-toggle {
+    min-height: 44px;
+    max-width: calc(50% - 20px);
+    padding: 0.5rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .darkness-meter {
+    top: calc(max(16px, env(safe-area-inset-top)) + 3.4rem);
+  }
+
+  .missions-done,
+  .scroll-note {
+    top: calc(max(16px, env(safe-area-inset-top)) + 5.5rem);
+  }
+
+  .scroll-note {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+  }
+
+  /* The hint and the controls sit above the sound button. */
+  .bottom-stack {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 56px);
+    width: calc(100% - 24px);
+  }
+
+  .hint-ribbon {
+    font-size: 0.95rem;
+  }
+
+  .hint-ribbon[data-art='true'] {
+    min-width: 0;
+    padding: 0.9rem 2.4rem;
+  }
+
+  .control-panel {
+    width: 100%;
+    padding: 0.6rem 0.7rem;
+  }
+
+  /* Fingers need big targets: at least 44px. */
+  .panel-button,
+  .panel-button--small,
+  .reveal-card__button,
+  .phone__button,
+  .android-link {
+    min-height: 44px;
+  }
+
+  .brass-button {
+    width: 52px;
+  }
+
+  .reveal-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .reveal-card__title {
+    font-size: 2rem;
+  }
+
+  .door-label {
+    font-size: 0.85rem;
+  }
+
+  .intro-skip {
+    top: calc(7vh + 0.5rem);
+    min-height: 44px;
+  }
+
+  .intro-tap {
+    display: none;
+  }
+
+  .title-card {
+    gap: 1.4rem;
+  }
+
+  .ending__title {
+    font-size: 1.5rem;
+  }
+}

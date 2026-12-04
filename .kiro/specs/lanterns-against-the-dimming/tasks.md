@@ -80,10 +80,10 @@ Order follows section 10 of `KIRO-BUILD-PLAN.md` exactly. Commit after every tas
   - Check each file in section 9 against `public/art/`. Missing today: all `obj-*` files. Convert or add `.png` versions as they arrive. Confirm there are no text baked into images.
   - _Requirements: R13_
 
-- [ ] 13. Phone, keyboard and reduced-motion pass
-  - [ ] 13.1 Check every scene at 390px wide.
-  - [ ] 13.2 Check Tab order, focus rings and keyboard operation of every control.
-  - [ ] 13.3 Check `prefers-reduced-motion` and calm mode for all motion.
+- [x] 13. Phone, keyboard and reduced-motion pass
+  - [x] 13.1 Check every scene at 390px wide.
+  - [x] 13.2 Check Tab order, focus rings and keyboard operation of every control.
+  - [x] 13.3 Check `prefers-reduced-motion` and calm mode for all motion.
   - _Requirements: R14_
 
 - [ ] 14. README and final deploy

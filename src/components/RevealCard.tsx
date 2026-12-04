@@ -18,7 +18,19 @@ export function RevealCard({ label, title, line, button, onContinue }: RevealCar
 
   return (
     <div className="reveal-backdrop">
-      <div className="reveal-card" role="dialog" aria-modal="true" aria-labelledby="reveal-title">
+      <div
+        className="reveal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reveal-title"
+        // The card has one button, so Tab keeps the focus on it (nothing behind the card can be reached).
+        onKeyDown={(e) => {
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            buttonRef.current?.focus();
+          }
+        }}
+      >
         <p className="reveal-card__label">{label}</p>
         <h2 id="reveal-title" className="reveal-card__title">
           {title}

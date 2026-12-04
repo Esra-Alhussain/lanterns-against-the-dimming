@@ -25,7 +25,7 @@ export function SpellbookDock({ lines, captions }: SpellbookDockProps) {
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
       >
-        {open ? 'Close the Spellbook' : 'Open the Spellbook'}
+        {open ? 'Close book' : 'Spellbook'}
       </button>
       <div id={panelId} className="spellbook-dock" data-open={open}>
         <Spellbook lines={lines} captions={captions} />
