@@ -8,7 +8,11 @@
  *
  * Files are rewritten in place. Smaller files are left as they are (nothing is scaled up).
  *
- * Usage: node scripts/optimize-art.mjs [folder]
+ * Usage:
+ *   node scripts/optimize-art.mjs [folder]                 all art in the folder
+ *   node scripts/optimize-art.mjs --files a.png b.png      only these files
+ *   add --no-trim to a --files run to only shrink (for pictures that must keep the same frame,
+ *   like the weak and bright lantern, which are cross-faded)
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -17,7 +21,11 @@ import sharp from 'sharp';
 // On Windows sharp can keep files open in its cache, which blocks rewriting them.
 sharp.cache(false);
 
-const dir = process.argv[2] ?? 'public/art';
+const args = process.argv.slice(2);
+const filesIndex = args.indexOf('--files');
+const noTrim = args.includes('--no-trim');
+const onlyFiles = filesIndex >= 0 ? args.slice(filesIndex + 1).filter((a) => !a.startsWith('--')) : null;
+const dir = onlyFiles ? 'public/art' : (args[0] ?? 'public/art');
 const MAX_SPRITE = 1200;
 const MAX_BACKGROUND_WIDTH = 1920;
 /** Alpha at or below this counts as empty when looking for the visible box. */
@@ -45,14 +53,15 @@ async function visibleBox(file) {
 }
 
 async function optimizePng(file) {
-  const box = await visibleBox(file);
-  const trimmed = await sharp(await fs.readFile(file)).extract(box).toBuffer();
+  const box = noTrim ? null : await visibleBox(file);
+  const source = sharp(await fs.readFile(file));
+  const trimmed = box ? await source.extract(box).toBuffer() : await source.toBuffer();
   const out = await sharp(trimmed)
     .resize({ width: MAX_SPRITE, height: MAX_SPRITE, fit: 'inside', withoutEnlargement: true })
     .png({ compressionLevel: 9, effort: 10 })
     .toBuffer({ resolveWithObject: true });
   await fs.writeFile(file, out.data);
-  return `${box.width}x${box.height} -> ${out.info.width}x${out.info.height}`;
+  return `${box ? `${box.width}x${box.height}` : 'kept'} -> ${out.info.width}x${out.info.height}`;
 }
 
 async function optimizeJpg(file) {
@@ -66,7 +75,8 @@ async function optimizeJpg(file) {
 
 const isBackground = (name) => /^(intro-|room-|end-)/.test(name);
 
-for (const name of (await fs.readdir(dir)).sort()) {
+const names = onlyFiles ? onlyFiles.map((p) => path.basename(p)) : (await fs.readdir(dir)).sort();
+for (const name of names) {
   const file = path.join(dir, name);
   const ext = path.extname(name).toLowerCase();
   const before = (await fs.stat(file)).size;

@@ -31,8 +31,9 @@ const SHELF_CANDLES: Candle[] = [
 ];
 
 // Where things stand on the bench, as a percent of the scene.
-const JAR = { x: 22, y: 66, width: 12, height: 26 };
-const LANTERN = { x: 44, y: 62, width: 10, height: 26 };
+// Sizes keep the shape of each picture: jar 842x1200, lantern 1099x1200 (on the 1920x1072 painting).
+const JAR = { x: 22, y: 63, width: 14, height: 36.4 };
+const LANTERN = { x: 44, y: 62, width: 15, height: 29.4 };
 const LESS = { x: 11, y: 71 };
 const MORE = { x: 33, y: 71 };
 

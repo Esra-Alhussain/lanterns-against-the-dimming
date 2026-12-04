@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSound } from '../audio/SoundContext';
+import { ArtImage } from '../components/ArtImage';
 import { CornerButton } from '../components/CornerButton';
 import { DarknessMeter } from '../components/DarknessMeter';
 import { Ember } from '../components/Ember';
@@ -25,7 +26,8 @@ import {
 } from '../state/gameState';
 import { useGame } from '../state/GameContext';
 
-const MACHINE = { x: 42, y: 58, width: 24, height: 44 };
+// The machine picture is 1200x1019, so the box keeps that shape on the 1920x1072 painting.
+const MACHINE = { x: 42, y: 58, width: 24, height: 36.5 };
 
 export function Mission4() {
   const { state, dispatch } = useGame();
@@ -110,7 +112,12 @@ export function Mission4() {
         </>
       }
     >
-      <Prop art="obj-machine" glow={m4.machineAwake && !m4.revealed} {...MACHINE} />
+      <Prop glow={m4.machineAwake && !m4.revealed} reactsToLight {...MACHINE}>
+        <div className="machine">
+          <ArtImage name="obj-machine" placeholder={<div className="prop__placeholder" />} />
+          {m4.machineAwake && <span className="machine__dial">{m4.dial}</span>}
+        </div>
+      </Prop>
       <LanternPile count={pileSize(m4)} />
     </SceneFrame>
   );

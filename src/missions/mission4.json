@@ -48,6 +48,6 @@
     "line": "A loop does the same job again and again, so you don't have to.",
     "button": "Continue"
   },
-  "art": ["room-workshop-dark", "room-workshop-lit", "hand-lantern", "ui-spellbook"],
-  "optionalArt": ["obj-machine", "obj-scroll"]
+  "art": ["room-workshop-dark", "room-workshop-lit", "hand-lantern", "ui-spellbook", "obj-machine"],
+  "optionalArt": ["obj-scroll"]
 }

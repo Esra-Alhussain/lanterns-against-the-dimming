@@ -30,6 +30,6 @@
     "line": "A variable is a labeled jar that holds a value.",
     "button": "Back to the hallway"
   },
-  "art": ["room-bench-dark", "room-bench-lit", "hand-lantern", "ui-spellbook"],
-  "optionalArt": ["obj-jar", "obj-lantern-weak", "obj-lantern-bright", "obj-scroll"]
+  "art": ["room-bench-dark", "room-bench-lit", "hand-lantern", "ui-spellbook", "obj-jar", "obj-lantern-weak", "obj-lantern-bright"],
+  "optionalArt": ["obj-scroll"]
 }

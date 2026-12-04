@@ -384,3 +384,66 @@
     animation: bloom-soft 2.2s ease-out forwards;
   }
 }
+
+/* ---------- The real pictures (obj-jar, obj-lantern-*, obj-machine) ---------- */
+
+/* Jar picture: the glass body is about 12% to 80% across and 30% to 96% down. */
+.oil-jar[data-art='true'] .oil-jar__inside {
+  left: 12.2%;
+  right: 20.3%;
+  top: 30.4%;
+  bottom: 4%;
+  border-radius: 0 0 22% 22% / 0 0 8% 8%;
+}
+
+.oil-jar[data-art='true'] .oil-jar__oil {
+  opacity: 0.78;
+  mix-blend-mode: normal;
+}
+
+.oil-jar[data-art='true'] .oil-jar__drip {
+  top: 27%;
+}
+
+.oil-jar[data-art='true'] .oil-jar__drip--left {
+  left: 11%;
+}
+
+.oil-jar[data-art='true'] .oil-jar__drip--right {
+  right: 22%;
+}
+
+/* The flame of the real lantern pictures (both are framed the same, so one position fits). */
+.lantern-prop__flame {
+  left: 43.8%;
+  top: 60%;
+  width: 13%;
+  height: 17%;
+}
+
+.lantern-prop[data-bright='true'] .lantern-prop__flame {
+  width: 22%;
+  height: 28%;
+}
+
+/* The number on the machine's round glass dial. */
+.machine {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.machine__dial {
+  position: absolute;
+  left: 50%;
+  top: 54.4%;
+  transform: translate(-50%, -50%);
+  min-width: 22%;
+  text-align: center;
+  font-family: var(--font-code);
+  font-size: clamp(1.2rem, 3.2vw, 3.6rem);
+  font-weight: 700;
+  color: #3a2a12;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
