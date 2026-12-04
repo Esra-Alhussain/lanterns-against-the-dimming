@@ -202,27 +202,97 @@
   }
 }
 
-/* Real app code: the font shrinks so the longest line fits on the left page. */
+/*
+ * Real app code (the ending). Every size is in cqw (a share of the book's width), so the text and
+ * the page grow and shrink together and the layout is always the same, at any size.
+ *
+ * The left page (x 21% to 48%, y 11% to 66%) holds the code. The page is a box with
+ * overflow: hidden, so no line can ever cross the crease or run off the bottom.
+ * The right page (x 60% to 82%) holds the notes, in the same way.
+ */
 .spellbook--fit .spellbook__code {
-  font-size: max(10px, calc(31cqw / (var(--chars) * 0.62)));
-  line-height: 1.55;
+  left: 21%;
+  top: 11%;
+  width: 27%;
+  height: 55%;
+  overflow: hidden;
+  /* Small enough for the longest line to fit the page width, and for all the lines to fit its height. */
+  font-size: max(6px, min(calc(27cqw / (var(--chars) * 0.6)), calc(29cqw / (var(--lines) * 1.5))));
+  line-height: 1.5;
 }
 
-.spellbook__captions li {
+.spellbook--fit .spellbook__line {
+  padding: 0 0.25em;
+  border-left-width: 2px;
+}
+
+/* The glow stays small, so it is not cut off hard at the page edge. */
+.spellbook--fit .spellbook__line[data-status='ok'] {
+  box-shadow: 0 0 0.5em 0.05em rgba(255, 181, 71, 0.6);
+}
+
+.spellbook--fit .spellbook__captions {
+  left: 60%;
+  top: 11%;
+  width: 22%;
+  height: 56%;
+  padding: 0;
+  overflow: hidden;
+  font-size: max(6px, 1.5cqw);
+  line-height: 1.3;
+  list-style: none;
+}
+
+.spellbook--fit .spellbook__captions li {
   display: grid;
-  gap: 0.15em;
+  gap: 0.2em;
+  margin-bottom: 0.9em;
+  padding-left: 0.6em;
+  border-left: 2px solid rgba(255, 181, 71, 0.8);
 }
 
-.spellbook__captions code {
+.spellbook--fit .spellbook__captions code {
   font-family: var(--font-code);
-  font-size: 0.72em;
+  font-size: 0.78em;
+  line-height: 1.3;
   color: #7a4a22;
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 700px) {
+.spellbook--fit .spellbook__captions span {
+  font-weight: 700;
+}
+
+/* On a phone or a small window the book is too small to read, so the code goes on a plain sheet. */
+@media (max-width: 1000px) {
+  .spellbook--fit {
+    aspect-ratio: auto;
+    container-type: normal;
+    animation: none;
+    padding: 1rem 1.25rem 1.5rem;
+    border-radius: 18px;
+    background: var(--parchment);
+    border: 4px solid #7a4a22;
+  }
+
+  .spellbook--fit .spellbook__art {
+    display: none;
+  }
+
+  .spellbook--fit .spellbook__code,
+  .spellbook--fit .spellbook__captions {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: auto;
+  }
+
   .spellbook--fit .spellbook__code {
     font-size: 13px;
-    overflow-x: auto;
+  }
+
+  .spellbook--fit .spellbook__captions {
+    margin-top: 0.9rem;
+    font-size: 15px;
   }
 }

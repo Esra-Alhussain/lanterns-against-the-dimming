@@ -2,13 +2,14 @@ import lanternMakerSource from '../../android/LanternMaker.kt?raw';
 import { CornerButton } from '../components/CornerButton';
 import { DarknessMeter } from '../components/DarknessMeter';
 import { Ember } from '../components/Ember';
+import { HintRibbon } from '../components/HintRibbon';
 import { PhoneMockup } from '../components/PhoneMockup';
 import { SceneFrame } from '../components/SceneFrame';
 import { Spellbook } from '../components/Spellbook';
 import { endingCode } from '../spellbook/generate';
 import { darknessOf } from '../state/gameState';
 import { useGame } from '../state/GameContext';
-import { ANDROID_PROJECT_URL, ENDING_TEXT } from './endingText';
+import { ENDING_TEXT } from './endingText';
 import './ending.css';
 
 // The code shown in the book is read from the real Android file, so the two cannot differ.
@@ -37,6 +38,9 @@ export function Ending() {
         <h1 className="ending__title">{ENDING_TEXT.title}</h1>
         <div className="ending__stage">
           <div className="ending__phone">
+            <div className="ending__hint">
+              <HintRibbon text={ENDING_TEXT.phoneHint} />
+            </div>
             <PhoneMockup />
           </div>
           <div className="ending__book">
@@ -44,9 +48,6 @@ export function Ending() {
           </div>
         </div>
         <div className="ending__footer">
-          <a className="android-link" href={ANDROID_PROJECT_URL} target="_blank" rel="noopener noreferrer">
-            {ENDING_TEXT.androidButton}
-          </a>
           <p className="ending__closing">{ENDING_TEXT.closing}</p>
         </div>
       </div>

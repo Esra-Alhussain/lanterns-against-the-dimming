@@ -116,7 +116,7 @@ Then a title card: **"Haunted Code: The Dimming"**, a button **"Light the first 
   - `var oil by remember { mutableStateOf(3) }`: "you built this with jars"
   - `repeat(10) { lit++ }`: "you built this with the repeat machine"
   - `var lit by remember { mutableStateOf(0) }`: "the switch that remembers"
-- Button: **"Get the real Android project"** → link to the `/android` folder on GitHub.
+- A hint ribbon by the phone: **"Tap 'Light 10' and 'Add oil' on the phone to test the real Jetpack Compose app you built."** (No download button. The Android code is in the `/android` folder of the repo.)
 - Closing line: **"You didn't read the docs. You saw the light."**
 
 ## 8. Mission data + the `grimoire-guard` hook

@@ -132,7 +132,7 @@ Deadline: Dec 4, 2026, 2:00 p.m. PT (Kiroween 2026, Costume Contest).
    - `var oil by remember { mutableStateOf(3) }`: "you built this with jars"
    - `repeat(10) { lit++ }`: "you built this with the repeat machine"
    - `var lit by remember { mutableStateOf(0) }`: "the switch that remembers"
-4. THE scene SHALL show a "Get the real Android project" button linking to the `/android` folder on GitHub.
+4. THE scene SHALL show a hint ribbon by the phone that tells the player to tap "Light 10" and "Add oil" (there SHALL be no download button; the Android code is in the `/android` folder of the repo).
 5. THE scene SHALL end with "You didn't read the docs. You saw the light."
 6. THE repo SHALL contain `/android/LanternMaker.kt` with real Compose code.
 

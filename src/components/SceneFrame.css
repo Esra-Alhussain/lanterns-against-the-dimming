@@ -214,9 +214,12 @@
 .corner-button {
   position: absolute;
   z-index: 4;
-  top: max(16px, env(safe-area-inset-top));
-  left: max(16px, env(safe-area-inset-left));
-  max-width: calc(100% - 32px);
+  /* Always a clear margin from the screen edge: at least 24px, a bit more on very wide screens. */
+  top: max(20px, 1.5vh, env(safe-area-inset-top, 0px));
+  left: max(24px, 1.6vw, env(safe-area-inset-left, 0px));
+  max-width: calc(100% - 48px);
+  box-sizing: border-box;
+  white-space: nowrap;
   padding: 0.6rem 1rem;
   border: 1px solid var(--line);
   border-radius: 10px;

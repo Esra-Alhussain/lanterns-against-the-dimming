@@ -100,3 +100,30 @@
   font-size: 0.9rem;
   font-weight: 700;
 }
+
+/* Until the player taps one, the two buttons glow softly, so it is clear they can be pressed. */
+.phone__button[data-nudge='true'] {
+  animation: phone-nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes phone-nudge {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 181, 71, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(255, 181, 71, 0.75);
+  }
+}
+
+[data-motion='off'] .phone__button[data-nudge='true'] {
+  animation: none;
+  box-shadow: 0 0 0 3px rgba(255, 181, 71, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone__button[data-nudge='true'] {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(255, 181, 71, 0.6);
+  }
+}
